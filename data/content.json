@@ -110,6 +110,57 @@
   },
   "discography": [
     {
+      "title": "SUIATSU",
+      "type": "Japanese EP",
+      "year": 2026,
+      "date": "2026-11-25"
+    },
+    {
+      "title": "SUIATSU (single)",
+      "type": "Single",
+      "year": 2026,
+      "date": "2026-11-09",
+      "songs": 1
+    },
+    {
+      "title": "THIS & THAT",
+      "type": "EP",
+      "year": 2026,
+      "date": "2026-08-07",
+      "songs": 10,
+      "tracks": [
+        "RUN IT",
+        "This & That",
+        "After You",
+        "FARMING",
+        "I Do",
+        "Way Out",
+        "Back Then",
+        "This & That (Festival ver.)",
+        "This & That (Chill ver.)",
+        "This & That (instrumental)"
+      ]
+    },
+    {
+      "title": "SKZ-REPLAY 2026 Pt.1",
+      "type": "Compilation",
+      "year": 2026,
+      "date": "2026-07-31"
+    },
+    {
+      "title": "RUN IT",
+      "type": "Single",
+      "year": 2026,
+      "date": "2026-06-24",
+      "songs": 1
+    },
+    {
+      "title": "Stay",
+      "type": "Single",
+      "year": 2026,
+      "songs": 1
+    },
+    {
       "title": "DO IT",
       "type": "EP",
       "year": 2025,

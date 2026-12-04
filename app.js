@@ -621,7 +621,7 @@ function allComebacks() {
   const extra = D.content.comebacks || [];
   const fromDisc = D.content.discography.map(d => {
     const rich = extra.find(c => c.title.toLowerCase() === d.title.toLowerCase()) || {};
-    return { id: slug(d.title), type: d.type, year: d.year, songs: d.songs, tracks: d.tracks, label: `${d.type} | ${d.year} | ${d.songs} song${d.songs > 1 ? 's' : ''}`, ...rich, title: d.title };
+    return { id: slug(d.title), type: d.type, year: d.year, date: d.date, songs: d.songs, tracks: d.tracks, label: `${d.type} | ${d.year}${d.songs ? ` | ${d.songs} song${d.songs > 1 ? 's' : ''}` : ''}`, ...rich, title: d.title };
   });
   const others = extra.filter(c => !fromDisc.some(d => d.title.toLowerCase() === c.title.toLowerCase())).map(c => ({ type: 'Album', ...c }));
   return [...fromDisc, ...others].sort((a, b) => (b.year || +(b.label.match(/20\d\d/) || [0])[0]) - (a.year || +(a.label.match(/20\d\d/) || [0])[0]));
@@ -687,7 +687,7 @@ route('/comeback/:id', 'comeback', id => {
   view(`<div class="screen">
     <div class="backbar">${back('#/comeback')}<h1>${esc(c.title)}</h1><span></span></div>
     <div class="chips">${[['all', 'All'], ['stream', 'Stream & Buy'], ['voting', 'Voting'], ['milestones', 'Milestones'], ['content', 'Content']].map(([k, l]) => `<button class="chip sq ${st === k ? 'active' : ''}" data-s="${k}">${l}${st === k && k === 'all' ? ' <span class="x">✕</span>' : ''}</button>`).join('')}</div>
-    ${show('stream') ? `<div class="card">${art(c.title, { tall: true, image: c.image })}<div class="card-body"><h2>“${esc(c.title)}” out now!</h2><div class="card-meta">${c.releaseDate ? 'Release date: ' + c.releaseDate.replace(/-/g, '') + ' | ' : ''}${c.songs} songs</div>${c.tracks ? `<ol class="small" style="color:#ddd;margin:10px 0 0;padding-left:18px;line-height:1.6">${c.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+    ${show('stream') ? `<div class="card">${art(c.title, { tall: true, image: c.image })}<div class="card-body"><h2>“${esc(c.title)}” out now!</h2><div class="card-meta">${(c.releaseDate || c.date) ? 'Release date: ' + (c.releaseDate || c.date).replace(/-/g, '') : c.year || ''}${c.songs ? ' | ' + c.songs + ' songs' : ''}</div>${c.tracks ? `<ol class="small" style="color:#ddd;margin:10px 0 0;padding-left:18px;line-height:1.6">${c.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
       <a class="btn primary sm" style="margin-top:14px" target="_blank" rel="noopener" href="https://www.google.com/search?q=${enc(q + ' album buy official')}">Buy Now</a></div></div>
     <div class="list-card"><h2 style="color:#fff">Stream “${esc(c.title)}” now!</h2><div class="row-between"><span class="card-meta" style="margin:0">YouTube, Spotify: Stray Kids</span><span class="small">${c.releaseDate ? mdY(c.releaseDate) : ''}</span></div>
       <a href="#" class="link-u small" data-info="streaming" style="margin-top:12px">${I.info} What is streaming?</a>
@@ -937,7 +937,7 @@ route('/discography', null, () => {
     let lastYear = null;
     $('#dl').innerHTML = list.length ? list.map(d => { const yr = d.year !== lastYear ? `<p class="tiny muted" style="margin:${lastYear ? 14 : 0}px 0 4px;letter-spacing:.6px">${d.year}</p>` : ''; lastYear = d.year;
       const id = slug(d.title);
-      return `${yr}<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${esc(d.title)}</div><div style="flex:1"><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.year}, ${d.songs} song${d.songs > 1 ? 's' : ''}</small>${open.has(d.title) ? `${d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<div class="btn-row auto" style="margin-top:8px"><a class="btn outline xs" target="_blank" rel="noopener" href="https://open.spotify.com/search/${enc('Stray Kids ' + d.title)}">Spotify</a><a class="btn outline xs" target="_blank" rel="noopener" href="${ytSearch('Stray Kids ' + d.title)}">YouTube</a><a class="btn outline xs" href="#/comeback/${id}">Comeback page</a></div>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>No releases found</b></div>';
+      return `${yr}<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${esc(d.title)}</div><div style="flex:1"><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.date ? niceDate(d.date) : d.year}${d.songs ? `, ${d.songs} song${d.songs > 1 ? 's' : ''}` : ''}</small>${open.has(d.title) ? `${d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<div class="btn-row auto" style="margin-top:8px"><a class="btn outline xs" target="_blank" rel="noopener" href="https://open.spotify.com/search/${enc('Stray Kids ' + d.title)}">Spotify</a><a class="btn outline xs" target="_blank" rel="noopener" href="${ytSearch('Stray Kids ' + d.title)}">YouTube</a><a class="btn outline xs" href="#/comeback/${id}">Comeback page</a></div>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>No releases found</b></div>';
     $$('#dl [data-d]').forEach(el => el.onclick = e => { if (e.target.closest('a')) return; const t = el.dataset.d; open.has(t) ? open.delete(t) : open.add(t); draw(); });
   };
   $$('[data-f]').forEach(b => b.onclick = () => { discState.f = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('active', x === b)); draw(); });
@@ -958,7 +958,7 @@ route('/skzlog', null, () => {
   let asc = false; const open = new Set(['DO IT']);
   const drawD = () => {
     const list = asc ? [...c.discography].reverse() : c.discography;
-    $('#dl').innerHTML = list.map(d => `<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${esc(d.title)}</div><div><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.year}, ${d.songs} song${d.songs > 1 ? 's' : ''}</small>${open.has(d.title) && d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div></div>`).join('');
+    $('#dl').innerHTML = list.map(d => `<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${esc(d.title)}</div><div><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.date ? niceDate(d.date) : d.year}${d.songs ? `, ${d.songs} song${d.songs > 1 ? 's' : ''}` : ''}</small>${open.has(d.title) && d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div></div>`).join('');
     $$('[data-d]').forEach(el => el.onclick = () => { const t = el.dataset.d; const d = c.discography.find(x => x.title === t); if (d.tracks) { open.has(t) ? open.delete(t) : open.add(t); drawD(); } else window.open('https://open.spotify.com/search/' + enc('Stray Kids ' + t), '_blank', 'noopener'); });
   };
   drawD();

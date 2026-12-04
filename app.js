@@ -42,6 +42,29 @@ async function getJSON(path, fallback) {
 
 function hashStr(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
 const PALETTES = [['#2a0000', '#c00000'], ['#12002b', '#7a1fd1'], ['#00172b', '#1f7ad1'], ['#2b1400', '#d1781f'], ['#002b14', '#1fa86a'], ['#2b0020', '#d11f8a'], ['#1a1a1a', '#5a5a5a']];
+// Player-style cover for videos and lives (no photos): series colour, badges and motion.
+const SERIES = [
+  [/SKZ ?CODE/i, 'SKZ CODE', '#003b3a', '#00a79d'], [/TALKER/i, 'SKZ-TALKER', '#2b1a00', '#e0a100'], [/SKZ-?PLAYER/i, 'SKZ-PLAYER', '#1a0033', '#8c3cf0'],
+  [/SKZ-?RECORD/i, 'SKZ-RECORD', '#001a33', '#2f7de1'], [/M\/V|\bMV\b|Music Video/i, 'M/V', '#3a0000', '#e8150b'], [/Dance Practice/i, 'DANCE PRACTICE', '#0d1a00', '#6bbf2a'],
+  [/Teaser|Trailer|Spoiler/i, 'TEASER', '#1a1a1a', '#7a7a7a'], [/Kids Room|KIDS SHOW|2 KIDS|1 KIDS/i, 'KIDS ROOM', '#33001f', '#e0479e'], [/\bLIVE\b|birthday/i, 'LIVE', '#330000', '#c00000'],
+];
+function seriesOf(title, kind) {
+  for (const [re, name, a, b] of SERIES) if (re.test(title)) return { name, a, b };
+  if (kind === 'live') return { name: 'LIVE', a: '#330000', b: '#c00000' };
+  if (/#/.test(title)) return { name: 'SHORTS', a: '#2a0010', b: '#ff2d55' };
+  return { name: 'VIDEO', a: '#07171f', b: '#3d5a6b' };
+}
+function videoCover({ title, kind = 'video', published, date }) {
+  const clean = title.replace(/\s*#(?!\d)[^\s｜|]+/g, '').replace(/^\[[^\]]*\]\s*/, '').trim() || title;
+  const sr = seriesOf(title, kind);
+  const when = published || (date ? date + 'T12:00:00' : null);
+  const isNew = when && Date.now() - new Date(when) < 2 * DAY;
+  return `<div class="vcover" style="--a:${sr.a};--b:${sr.b}">
+    <div class="vtop"><span class="chan"><i></i>Stray Kids</span>${kind === 'live' ? (isNew ? '<span class="vbadge live">● LIVE</span>' : '<span class="vbadge">REPLAY</span>') : isNew ? '<span class="vbadge">NEW</span>' : ''}</div>
+    <div class="vmid"><span class="vseries">${esc(sr.name)}</span><div class="vtitle">${esc(Array.from(clean).slice(0, 60).join(''))}</div></div>
+    <div class="vbar"><span class="vplay">${I.play}</span><div class="vprog"><i></i></div><span class="vtime">${when ? esc(timeAgo(when)) : ''}</span></div>
+  </div>`;
+}
 function art(title, { kind = '', play = false, tall = false, image = '' } = {}) {
   const [a, b] = PALETTES[hashStr(title) % PALETTES.length];
   const short = title.replace(/["“”]/g, '').split(/[:|(]| - /)[0].trim(); const shortC = Array.from(short).slice(0, 28).join('');
@@ -297,8 +320,8 @@ function inlinePlayer(el, id, title) { el.outerHTML = `<div class="frame" style=
 // ---------- Catch Up (Home) ----------
 function allUpdates() {
   const manual = D.updates.map((u, i) => ({ ...u, id: 'u' + i + '-' + hashStr(u.title) }));
-  const clean = t => t.replace(/\s*#\S+/g, '').trim() || t;
-  const auto = D.feed.map(v => ({ kind: /live/i.test(v.title) ? 'live' : 'video', title: clean(v.title), source: 'YOUTUBE: ' + (v.channel || 'Stray Kids'), date: v.published.slice(0, 10), link: v.link, id: 'yt-' + v.id }));
+  const clean = t => t.replace(/\s*#(?!\d)[^\s｜|]+/g, '').trim() || t;
+  const auto = D.feed.map(v => ({ kind: /live/i.test(v.title) ? 'live' : 'video', published: v.published, rawTitle: v.title, title: clean(v.title), source: 'YOUTUBE: ' + (v.channel || 'Stray Kids'), date: v.published.slice(0, 10), link: v.link, id: 'yt-' + v.id }));
   return [...auto, ...manual].sort((a, b) => b.date.localeCompare(a.date));
 }
 let homeState = { range: 'today', kind: 'all' };
@@ -355,7 +378,8 @@ function updateCard(u) {
   const actions = u.kind === 'live' || u.kind === 'video'
     ? `<div class="btn-row auto"><button class="btn primary sm" data-open="${u.id}">${I.play.replace('fill="#fff"', 'fill="#fff" width="16" height="16"')} Watch Now</button><button class="btn grey sm ${isSaved('update', u.id) ? 'on' : ''}" style="width:44px;height:40px;font-size:24px" data-save="${u.id}" aria-label="Save">+</button></div>`
     : `<div class="btn-row auto">${/instagram\.com/.test(u.link || '') ? `<a class="btn outline sm" href="${esc(u.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on Instagram</a>` : ''}<button class="btn grey sm ${isSaved('update', u.id) ? 'on' : ''}" style="width:44px;height:40px;font-size:24px" data-save="${u.id}" aria-label="Save">+</button></div>`;
-  return `<article class="card" data-open="${u.id}" style="cursor:pointer">${art(u.title, { kind: kindLabel, play: u.kind === 'live' || u.kind === 'video', image: u.image })}
+  const isVid = u.kind === 'live' || u.kind === 'video';
+  return `<article class="card" data-open="${u.id}" style="cursor:pointer">${isVid && !u.image ? videoCover({ title: u.rawTitle || u.title, kind: u.kind, published: u.published, date: u.date }) : art(u.title, { kind: kindLabel, play: isVid, image: u.image })}
     <div class="card-body"><h3>${esc(u.title)}</h3><div class="card-meta">${esc(u.source || '')}</div><div class="card-date">${mdY(u.date)}</div>${actions}</div></article>`;
 }
 function bindUpdateCards() {
@@ -379,7 +403,7 @@ function notifList() {
   });
   D.feed.slice(0, 20).forEach(v => {
     const t = new Date(v.published).getTime();
-    if (now - t < 7 * DAY) out.push({ time: t, text: 'New video: ' + v.title.replace(/\s*#\S+/g, '').trim(), sub: timeAgo(v.published), href: '#', play: v.id });
+    if (now - t < 7 * DAY) out.push({ time: t, text: 'New video: ' + v.title.replace(/\s*#(?!\d)[^\s｜|]+/g, '').trim(), sub: timeAgo(v.published), href: '#', play: v.id });
   });
   return out.sort((a, b) => b.time - a.time).slice(0, 15);
 }
@@ -573,7 +597,7 @@ route('/lives', 'lives', () => {
   $('#sort').onclick = () => { livesState.asc = !livesState.asc; toast(livesState.asc ? 'Oldest first' : 'Newest first'); render(); };
   $('#q').oninput = e => { livesState.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); };
 });
-const liveCard = l => `<a class="card" href="#/live/${l.id}" style="display:block;text-decoration:none">${art(l.title, { kind: 'LIVE', play: true })}
+const liveCard = l => `<a class="card" href="#/live/${l.id}" style="display:block;text-decoration:none">${videoCover({ title: l.title, kind: 'live', date: l.date })}
   <div class="card-body"><h3 style="font-size:19px">${esc(l.title)}</h3><div class="row-between"><span class="card-meta">${esc(l.source)}</span><span class="card-date" style="margin:0">${mdY(l.date)}</span></div></div></a>`;
 const ytSearch = q => 'https://www.youtube.com/results?search_query=' + enc(q);
 function liveScreen(id, mode) {
@@ -637,7 +661,7 @@ route('/comeback', 'comeback', () => {
   view(`<div class="screen">
     <div class="topbar"><h1>Comeback Hub</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><a class="icon-btn" href="#/discography" aria-label="Discography">${I.disc}</a><button class="icon-btn" id="sug" aria-label="Suggest an update">${I.bulb}</button></div></div>
     ${countdownCard()}
-    ${jd.length ? `<h3 style="margin:4px 0 10px">Just dropped</h3>${jd.map(v => `<a class="list-card mini" style="text-decoration:none" href="#" data-play="${v.id}" data-title="${esc(v.title.replace(/\s*#\S+/g, ''))}"><div class="thumbbox" style="background:${tileColor(v.title)}">NEW M/V</div><div><h3>${esc(v.title.replace(/\s*#\S+/g, ''))}</h3><p class="small muted">${timeAgo(v.published)} · YouTube</p></div></a>`).join('')}` : ''}
+    ${jd.length ? `<h3 style="margin:4px 0 10px">Just dropped</h3>${jd.map(v => `<a class="list-card mini" style="text-decoration:none" href="#" data-play="${v.id}" data-title="${esc(v.title.replace(/\s*#(?!\d)[^\s｜|]+/g, ''))}"><div class="thumbbox" style="background:${tileColor(v.title)}">NEW M/V</div><div><h3>${esc(v.title.replace(/\s*#(?!\d)[^\s｜|]+/g, ''))}</h3><p class="small muted">${timeAgo(v.published)} · YouTube</p></div></a>`).join('')}` : ''}
     <div class="subhead"><a href="#" class="link-u" data-info="comeback">${I.info} What is a comeback?</a><a class="skzlog-link" href="#/skzlog">SKZLOG</a></div>
     <div class="chips" style="align-items:center">
       <button class="chip sq ${cbState.filter === 'all' ? 'active' : ''}" data-f="all">All${cbState.filter === 'all' ? ' <span class="x">✕</span>' : ''}</button>
@@ -920,11 +944,14 @@ route('/settings', null, () => {
 
 // ---------- SKZ Log ----------
 let discState = { f: 'all', q: '', asc: false };
+const SPOTIFY_ARTIST = '2dIgFjalVxs4ThymZ67YCE';
+const spotifyEmbed = (type, id, h) => `<iframe class="spotify" style="border-radius:12px;width:100%;height:${h}px;border:0;margin:8px 0" src="https://open.spotify.com/embed/${type}/${id}?utm_source=stayconnected&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>`;
 route('/discography', null, () => {
   const D0 = D.content.discography;
   const types = [['all', 'All'], ['album', 'Albums'], ['ep', 'EPs'], ['single', 'Singles'], ['mixtape', 'Mixtapes']];
   view(`<div class="screen"><div class="backbar">${back('#/home')}<h1>Discography</h1><span></span></div>
     <p class="small muted" style="margin-bottom:12px">${D0.length} releases since 2018. Tap a release to see its tracks or stream it.</p>
+    <div class="spotify-box" id="spbox"><button class="btn primary block" id="sp-load">${I.spotify.replace('<svg', '<svg width="22" height="22"')} Listen to Stray Kids on Spotify</button></div>
     <div class="chips" style="align-items:center">${types.map(([k, l]) => `<button class="chip sq ${discState.f === k ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}<button class="icon-btn" id="dsort" aria-label="Reverse order" style="flex:none">${I.sort}</button></div>
     <label class="search">${I.search}<input id="q" placeholder="Search releases" value="${esc(discState.q)}"></label>
     <div class="list-card" id="dl"></div>
@@ -937,12 +964,13 @@ route('/discography', null, () => {
     let lastYear = null;
     $('#dl').innerHTML = list.length ? list.map(d => { const yr = d.year !== lastYear ? `<p class="tiny muted" style="margin:${lastYear ? 14 : 0}px 0 4px;letter-spacing:.6px">${d.year}</p>` : ''; lastYear = d.year;
       const id = slug(d.title);
-      return `${yr}<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${d.image ? `<img src="${esc(d.image)}" alt="" style="width:100%;height:100%;object-fit:cover">` : esc(d.title)}</div><div style="flex:1"><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.date ? niceDate(d.date) : d.year}${d.songs ? `, ${d.songs} song${d.songs > 1 ? 's' : ''}` : ''}</small>${open.has(d.title) ? `${d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<div class="btn-row auto" style="margin-top:8px"><a class="btn outline xs" target="_blank" rel="noopener" href="https://open.spotify.com/search/${enc('Stray Kids ' + d.title)}">Spotify</a><a class="btn outline xs" target="_blank" rel="noopener" href="${ytSearch('Stray Kids ' + d.title)}">YouTube</a><a class="btn outline xs" href="#/comeback/${id}">Comeback page</a></div>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>No releases found</b></div>';
+      return `${yr}<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${d.image ? `<img src="${esc(d.image)}" alt="" style="width:100%;height:100%;object-fit:cover">` : esc(d.title)}</div><div style="flex:1"><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.date ? niceDate(d.date) : d.year}${d.songs ? `, ${d.songs} song${d.songs > 1 ? 's' : ''}` : ''}</small>${open.has(d.title) ? `${d.spotifyId ? spotifyEmbed('album', d.spotifyId, 152) : ''}${d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<div class="btn-row auto" style="margin-top:8px"><a class="btn outline xs" target="_blank" rel="noopener" href="https://open.spotify.com/search/${enc('Stray Kids ' + d.title)}">Spotify</a><a class="btn outline xs" target="_blank" rel="noopener" href="${ytSearch('Stray Kids ' + d.title)}">YouTube</a><a class="btn outline xs" href="#/comeback/${id}">Comeback page</a></div>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>No releases found</b></div>';
     $$('#dl [data-d]').forEach(el => el.onclick = e => { if (e.target.closest('a')) return; const t = el.dataset.d; open.has(t) ? open.delete(t) : open.add(t); draw(); });
   };
   $$('[data-f]').forEach(b => b.onclick = () => { discState.f = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('active', x === b)); draw(); });
   $('#dsort').onclick = () => { discState.asc = !discState.asc; draw(); };
   $('#q').oninput = e => { discState.q = e.target.value; draw(); };
+  $('#sp-load').onclick = () => { $('#spbox').innerHTML = spotifyEmbed('artist', SPOTIFY_ARTIST, 352); };
   draw();
 });
 route('/skzlog', null, () => {

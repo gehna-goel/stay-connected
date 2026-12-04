@@ -1,0 +1,9 @@
+{
+  "_howTo": "Hand-picked Catch Up posts. kind is one of: post, live, video, news. date = YYYY-MM-DD. link is optional. New YouTube uploads are added automatically from feed.json, so you only need to add Instagram posts, news and anything else here.",
+  "items": [
+    { "kind": "post", "title": "Lee Know Instagram update", "source": "INSTAGRAM: @t.leeknowsaurus", "date": "2025-11-12", "link": "https://www.instagram.com/t.leeknowsaurus/" },
+    { "kind": "post", "title": "I.N Instagram update", "source": "INSTAGRAM: @i.2.n.8", "date": "2025-11-12", "link": "https://www.instagram.com/i.2.n.8/" },
+    { "kind": "live", "title": "Stray Kids OT8 Live", "source": "1:25:58 | Subtitles: English", "date": "2025-11-12", "liveId": "ot8-d1-2025" },
+    { "kind": "news", "title": "Stray Kids' I.N Wraps Up 2025 in Style as the December Cover Star of Cosmopolitan Korea", "source": "NEWS", "date": "2025-11-12" }
+  ]
+}

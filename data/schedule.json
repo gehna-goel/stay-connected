@@ -1,0 +1,20 @@
+{
+  "_howTo": "Add one object per schedule item. date = YYYY-MM-DD and time = HH:MM in KOREA time (KST). Leave time out for all-day items. type is one of: event, show, release, anniversary, misc. Add \"recurring\": \"yearly\" for birthdays and anniversaries. members can be ot8 or member ids (bangchan, leeknow, changbin, hyunjin, han, felix, seungmin, in).",
+  "items": [
+    { "title": "Stray Kids debut anniversary", "date": "2018-03-25", "type": "anniversary", "members": ["ot8"], "recurring": "yearly" },
+    { "title": "STAY day (fandom name anniversary)", "date": "2018-08-01", "type": "anniversary", "members": ["ot8"], "recurring": "yearly" },
+    { "title": "Bangchan's birthday", "date": "1997-10-03", "type": "anniversary", "members": ["bangchan"], "recurring": "yearly" },
+    { "title": "Lee Know's birthday", "date": "1998-10-25", "type": "anniversary", "members": ["leeknow"], "recurring": "yearly" },
+    { "title": "Changbin's birthday", "date": "1999-08-11", "type": "anniversary", "members": ["changbin"], "recurring": "yearly" },
+    { "title": "Hyunjin's birthday", "date": "2000-03-20", "type": "anniversary", "members": ["hyunjin"], "recurring": "yearly" },
+    { "title": "Han's birthday", "date": "2000-09-14", "type": "anniversary", "members": ["han"], "recurring": "yearly" },
+    { "title": "Felix's birthday", "date": "2000-09-15", "type": "anniversary", "members": ["felix"], "recurring": "yearly" },
+    { "title": "Seungmin's birthday", "date": "2000-09-22", "type": "anniversary", "members": ["seungmin"], "recurring": "yearly" },
+    { "title": "I.N's birthday", "date": "2001-02-08", "type": "anniversary", "members": ["in"], "recurring": "yearly" },
+    { "title": "OT8 live \"Finally D-1\"", "date": "2025-10-23", "time": "20:00", "type": "show", "members": ["ot8"] },
+    { "title": "Lee Know birthday live", "date": "2025-10-25", "time": "00:00", "type": "show", "members": ["leeknow"] },
+    { "title": "SKZOO Cupsleeve Event (New York)", "date": "2025-11-16", "type": "event", "members": ["ot8"] },
+    { "title": "SKZOO Birthday Cafe (Seoul)", "date": "2025-11-21", "type": "event", "members": ["ot8"] },
+    { "title": "Stray Kids Popup Store (Paris)", "date": "2025-11-26", "type": "event", "members": ["ot8"] }
+  ]
+}

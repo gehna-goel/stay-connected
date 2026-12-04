@@ -44,9 +44,9 @@ function hashStr(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.char
 const PALETTES = [['#2a0000', '#c00000'], ['#12002b', '#7a1fd1'], ['#00172b', '#1f7ad1'], ['#2b1400', '#d1781f'], ['#002b14', '#1fa86a'], ['#2b0020', '#d11f8a'], ['#1a1a1a', '#5a5a5a']];
 function art(title, { kind = '', play = false, tall = false, image = '' } = {}) {
   const [a, b] = PALETTES[hashStr(title) % PALETTES.length];
-  const short = title.replace(/["“”]/g, '').split(/[:|(]| - /)[0].trim().slice(0, 28);
+  const short = title.replace(/["“”]/g, '').split(/[:|(]| - /)[0].trim(); const shortC = Array.from(short).slice(0, 28).join('');
   return `<div class="cover${tall ? ' tall' : ''}" style="background:linear-gradient(135deg,${a},${b})">
-    ${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : `<div class="art"><span>${esc(short)}</span></div>`}
+    ${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : `<div class="art"><span>${esc(shortC)}</span></div>`}
     ${kind ? `<span class="kind">${esc(kind)}</span>` : ''}
     ${play ? `<div class="play">${I.play}</div>` : ''}
   </div>`;
@@ -75,7 +75,7 @@ function occurrences(yearFrom, yearTo) {
       } else out.push({ ...it, local: date, when: kstToDate(date, '12:00'), timeLabel: 'All day' });
     }
   }
-  return out.sort((a, b) => a.when - b.when);
+  return out.filter(o => { const yy = +o.local.slice(0, 4); return yy >= yearFrom && yy <= yearTo; }).sort((a, b) => a.when - b.when);
 }
 function range(a, b) { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; }
 const TYPE_COLOR = { event: 'var(--event)', show: 'var(--show)', release: 'var(--release)', anniversary: 'var(--anniversary)', misc: 'var(--misc)' };

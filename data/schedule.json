@@ -1,5 +1,5 @@
 {
-  "_howTo": "Add one object per schedule item. date = YYYY-MM-DD and time = HH:MM in KOREA time (KST). Leave time out for all-day items. type is one of: event, show, release, anniversary, misc. Add \"recurring\": \"yearly\" for birthdays and anniversaries. members can be ot8 or member ids (bangchan, leeknow, changbin, hyunjin, han, felix, seungmin, in).",
+  "_howTo": "Add one object per schedule item. date = YYYY-MM-DD and time = HH:MM in KOREA time (KST). Leave time out for all-day items. type is one of: event, show, release, anniversary, misc. Add \"recurring\": \"yearly\" for birthdays and anniversaries. For tour dates add \"tour\": \"tour name\", \"city\" and \"venue\". For a release, use type release and add \"link\" (pre-order page) to show a Pre-order button on the countdown. members can be ot8 or member ids (bangchan, leeknow, changbin, hyunjin, han, felix, seungmin, in).",
   "items": [
     { "title": "Stray Kids debut anniversary", "date": "2018-03-25", "type": "anniversary", "members": ["ot8"], "recurring": "yearly" },
     { "title": "STAY day (fandom name anniversary)", "date": "2018-08-01", "type": "anniversary", "members": ["ot8"], "recurring": "yearly" },
@@ -11,6 +11,15 @@
     { "title": "Felix's birthday", "date": "2000-09-15", "type": "anniversary", "members": ["felix"], "recurring": "yearly" },
     { "title": "Seungmin's birthday", "date": "2000-09-22", "type": "anniversary", "members": ["seungmin"], "recurring": "yearly" },
     { "title": "I.N's birthday", "date": "2001-02-08", "type": "anniversary", "members": ["in"], "recurring": "yearly" },
+    { "title": "World Tour <dominATE CHICAGO>", "date": "2025-06-26", "type": "show", "tour": "dominATE", "city": "Chicago, US", "venue": "Wrigley Field", "members": ["ot8"] },
+    { "title": "World Tour <dominATE TORONTO>", "date": "2025-06-29", "type": "show", "tour": "dominATE", "city": "Toronto, CA", "venue": "Rogers Stadium", "members": ["ot8"] },
+    { "title": "World Tour <dominATE AMSTERDAM>", "date": "2025-07-11", "type": "show", "tour": "dominATE", "city": "Amsterdam, NL", "venue": "Johan Cruijff ArenA", "members": ["ot8"] },
+    { "title": "World Tour <dominATE FRANKFURT>", "date": "2025-07-15", "type": "show", "tour": "dominATE", "city": "Frankfurt, DE", "venue": "Deutsche Bank Park", "members": ["ot8"] },
+    { "title": "World Tour <dominATE LONDON>", "date": "2025-07-18", "type": "show", "tour": "dominATE", "city": "London, UK", "venue": "Tottenham Hotspur Stadium", "members": ["ot8"] },
+    { "title": "World Tour <dominATE LONDON>", "date": "2025-07-19", "type": "show", "tour": "dominATE", "city": "London, UK", "venue": "Tottenham Hotspur Stadium", "members": ["ot8"] },
+    { "title": "World Tour <dominATE MADRID>", "date": "2025-07-22", "type": "show", "tour": "dominATE", "city": "Madrid, ES", "venue": "Metropolitano", "members": ["ot8"] },
+    { "title": "World Tour <dominATE PARIS>", "date": "2025-07-26", "type": "show", "tour": "dominATE", "city": "Paris, FR", "venue": "Stade de France", "members": ["ot8"] },
+    { "title": "World Tour <dominATE ROME>", "date": "2025-07-30", "type": "show", "tour": "dominATE", "city": "Rome, IT", "venue": "Stadio Olimpico", "members": ["ot8"] },
     { "title": "OT8 live \"Finally D-1\"", "date": "2025-10-23", "time": "20:00", "type": "show", "members": ["ot8"] },
     { "title": "Lee Know birthday live", "date": "2025-10-25", "time": "00:00", "type": "show", "members": ["leeknow"] },
     { "title": "SKZOO Cupsleeve Event (New York)", "date": "2025-11-16", "type": "event", "members": ["ot8"] },

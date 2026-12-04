@@ -25,7 +25,7 @@ const defaults = () => ({
   session: false, guest: false, onboarded: false,
   profile: { displayName: '', handle: '', bio: '', lang: 'English', tz: guessTz(), translate: null, age: '', biases: [], addCal: null, stanSince: '', location: '' },
   watchlist: [], saved: [], rsvps: [], added: [], posts: [], likes: {}, replies: {}, checklists: {}, transcripts: {},
-  cities: [], moments: [], lastVisit: null, prevVisit: null, notifications: false,
+  cities: [], moments: [], lastVisit: null, prevVisit: null, notifications: false, notifSeen: 0, alerts: false, alerted: {},
 });
 function guessTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul'; } catch { return 'Asia/Seoul'; } }
 let S = load();
@@ -101,6 +101,7 @@ const I = {
   chat: sv('<path d="M4 4h16v12H9l-5 4z"/>'),
   user: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),
   gear: sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+  bell: sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
   pen: sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
   heart: sv('<path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/>'),
   heartFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></svg>',
@@ -157,9 +158,11 @@ function renderTabs(active) {
 const routes = [];
 const route = (pattern, tab, fn) => routes.push({ re: new RegExp('^' + pattern.replace(/:(\w+)/g, '([^/]+)') + '$'), tab, fn });
 let mapRefs = [];
+let tick = null;
 function go(h) { location.hash = h; }
 function render() {
   mapRefs.forEach(m => { try { m.remove(); } catch {} }); mapRefs = [];
+  clearInterval(tick);
   closeOverlay();
   const h = location.hash.replace(/^#/, '') || '/';
   if (h === '/' || h === '') return go(S.session || S.guest ? (S.onboarded || S.guest ? '/home' : '/onboarding/1') : '/splash');
@@ -300,7 +303,7 @@ route('/home', 'home', () => {
   const shown = list.filter(u => homeState.kind === 'all' || u.kind === homeState.kind);
   const hello = P().displayName ? `Hi ${esc(P().displayName)}! ` : '';
   view(`<div class="screen">
-    <div class="topbar"><h1>Catch Up</h1><div class="icons"><a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><a class="icon-btn" href="#/profile?tab=saved" aria-label="Saved">${I.bookmark}</a></div></div>
+    <div class="topbar"><h1>Catch Up</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><a class="icon-btn" href="#/profile?tab=saved" aria-label="Saved">${I.bookmark}</a></div></div>
     <p style="margin-bottom:14px">${hello}Catch up on all the Stray Kids content you might have missed</p>
     <div class="chips">${ranges.map(([v, l]) => `<button class="chip ${homeState.range === v ? 'active' : ''}" data-r="${v}">${l}</button>`).join('')}</div>
     <div class="counts">${kinds.map(([v, l]) => `<button class="count ${homeState.kind === v ? 'active' : ''}" data-k="${v}"><b>${count(v)}</b><span>${l}</span></button>`).join('')}</div>
@@ -309,6 +312,7 @@ route('/home', 'home', () => {
     ${shown.length > 30 ? `<a class="text-link" href="#" id="more">Still catching up? View more</a>` : ''}
     <p class="footer-note">${D.feedUpdated ? 'YouTube uploads updated ' + timeAgo(D.feedUpdated) : 'New YouTube uploads appear here automatically.'}<br>Fan-made app. Not affiliated with JYP Entertainment.</p>
   </div>`);
+  bindBell();
   $$('[data-r]').forEach(b => b.onclick = () => { homeState.range = b.dataset.r; render(); });
   $$('[data-k]').forEach(b => b.onclick = () => { homeState.kind = b.dataset.k; render(); });
   $('#more') && ($('#more').onclick = e => { e.preventDefault(); $('#feed').innerHTML = shown.map(updateCard).join(''); e.target.remove(); bindUpdateCards(); });
@@ -340,38 +344,135 @@ function bindUpdateCards() {
   });
 }
 
+// ---------- Notifications ----------
+function notifList() {
+  const now = Date.now(), y = new Date().getFullYear(), out = [];
+  occurrences(y, y + 1).forEach(o => {
+    const t = o.when.getTime(), diff = t - now;
+    if (diff > -3 * 3600000 && diff < 7 * DAY) {
+      const day = o.local === todayYMD() ? 'Today' : fmt(o.when, { weekday: 'short', month: 'short', day: 'numeric' });
+      out.push({ time: Math.min(now, t - 2 * DAY), text: `${o.type === 'release' ? 'Comeback: ' : ''}${o.title}`, sub: `${day} · ${o.timeLabel}`, href: o.type === 'release' ? '#/comeback' : '#/schedule' });
+    }
+  });
+  D.feed.slice(0, 20).forEach(v => {
+    const t = new Date(v.published).getTime();
+    if (now - t < 7 * DAY) out.push({ time: t, text: 'New video: ' + v.title.replace(/\s*#\S+/g, '').trim(), sub: timeAgo(v.published), href: v.link, ext: true });
+  });
+  return out.sort((a, b) => b.time - a.time).slice(0, 15);
+}
+function unreadCount() { return notifList().filter(n => n.time > S.notifSeen).length; }
+function bellBtn() { const n = unreadCount(); return `<button class="icon-btn bell" id="bell" aria-label="Notifications${n ? ', ' + n + ' unread' : ''}">${I.bell}${n ? `<span class="dot">${n > 9 ? '9+' : n}</span>` : ''}</button>`; }
+function bindBell() { const b = $('#bell'); if (b) b.onclick = openNotifs; }
+function openNotifs() {
+  const list = notifList();
+  overlay.classList.add('pop-mode');
+  openOverlay(`<div class="notif" role="dialog" aria-label="Notifications"><div class="notif-h"><b>Notifications (${list.length})</b><button id="markall">Mark all as read</button></div>
+    ${list.length ? list.map(n => `<a href="${esc(n.href)}" ${n.ext ? 'target="_blank" rel="noopener"' : ''} class="${n.time > S.notifSeen ? 'unread' : ''}">${esc(n.text)}<small>${esc(n.sub)}</small></a>`).join('') : '<div class="n">You’re all caught up. New lives, uploads and comebacks will show up here.</div>'}
+    <div class="notif-foot"><span>Alert me before lives &amp; comebacks<br><span style="color:#888">Works while the app is open</span></span><button class="switch ${S.alerts ? 'on' : ''}" id="alertsw" aria-label="Toggle alerts" aria-pressed="${S.alerts}"></button></div></div>`, {
+    onOpen: el => {
+      $('#markall', el).onclick = () => { S.notifSeen = Date.now(); save(); closeOverlay(); render(); };
+      $$('a', el).forEach(a => a.addEventListener('click', () => { S.notifSeen = Date.now(); save(); setTimeout(closeOverlay, 0); }));
+      $('#alertsw', el).onclick = async () => {
+        if (!S.alerts && 'Notification' in window && Notification.permission !== 'granted') { const r = await Notification.requestPermission(); if (r !== 'granted') { toast('Allow notifications in your browser first'); return; } }
+        S.alerts = !S.alerts; save(); $('#alertsw', el).classList.toggle('on', S.alerts); toast(S.alerts ? 'Alerts on' : 'Alerts off');
+      };
+    }
+  });
+}
+const _close = closeOverlay;
+closeOverlay = function () { overlay.classList.remove('pop-mode'); _close(); };
+function alertLoop() {
+  if (!S.alerts || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const y = new Date().getFullYear(), now = Date.now();
+  occurrences(y, y + 1).forEach(o => {
+    if (!o.time) return;
+    const key = o.title + o.local, diff = o.when.getTime() - now;
+    if (diff > 0 && diff < 60 * 60000 && !S.alerted[key]) {
+      try { new Notification('STAY Connected', { body: `${o.title} starts at ${o.timeLabel}`, icon: 'assets/icon.svg' }); } catch {}
+      S.alerted[key] = 1; save();
+    }
+  });
+}
+
+// ---------- Comeback countdown ----------
+function nextRelease() { const y = new Date().getFullYear(); return occurrences(y, y + 1).find(o => o.type === 'release' && o.when > new Date()); }
+function countdownCard() {
+  const r = nextRelease();
+  if (!r) return `<div class="countdown"><p class="tiny">NEXT COMEBACK</p><div class="count-title">No comeback announced yet</div><p class="small">Turn on alerts and we’ll count down the moment it’s announced.</p>
+    <div class="btn-row auto"><button class="btn white sm" id="cd-alert">Get alerts</button><button class="btn ghost sm" id="cd-sug">Heard something?</button></div></div>`;
+  return `<div class="countdown"><p class="tiny">COMING SOON</p><div class="count-title">${esc(r.title)}</div>
+    <p class="small">${fmt(r.when, { weekday: 'long', month: 'long', day: 'numeric' })} · ${esc(r.timeLabel)}${r.kstLabel ? ' (' + r.kstLabel + ')' : ''}</p>
+    <div class="timer" id="timer" data-t="${r.when.getTime()}"></div>
+    <div class="btn-row auto">${r.link ? `<a class="btn white sm" href="${esc(r.link)}" target="_blank" rel="noopener">Pre-order now</a>` : ''}<button class="btn ghost sm" id="cd-cal">Remind me</button></div></div>`;
+}
+function bindCountdown() {
+  const t = $('#timer');
+  if (t) {
+    const draw = () => { let ms = Math.max(0, +t.dataset.t - Date.now()); const d = Math.floor(ms / DAY); ms -= d * DAY; const h = Math.floor(ms / 3600000); ms -= h * 3600000; const m = Math.floor(ms / 60000); const s = Math.floor((ms - m * 60000) / 1000);
+      t.innerHTML = [[d, 'DAYS'], [h, 'HRS'], [m, 'MIN'], [s, 'SEC']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><span>${l}</span></div>`).join(''); };
+    draw(); tick = setInterval(draw, 1000);
+  }
+  $('#cd-alert') && ($('#cd-alert').onclick = openNotifs);
+  $('#cd-sug') && ($('#cd-sug').onclick = () => suggestionSheet());
+  $('#cd-cal') && ($('#cd-cal').onclick = () => { const r = nextRelease(); download('comeback.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', `UID:${hashStr(r.title)}@stayconnected`, `DTSTART:${r.when.toISOString().replace(/[-:]/g, '').split('.')[0]}Z`, 'DURATION:PT1H', `SUMMARY:${r.title}`, 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:Comeback in 30 minutes', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')); toast('Reminder added to your calendar'); });
+}
+
 // ---------- Schedule ----------
 let calState = null;
+const SCH_FILTERS = [['all', 'All'], ['tour', 'Tour'], ['show', 'Shows'], ['release', 'Releases'], ['anniversary', 'Anniversaries'], ['event', 'Events']];
+const schMatch = f => o => f === 'all' || (f === 'tour' ? !!o.tour : o.type === f);
 route('/schedule', null, () => {
   const now = new Date();
-  calState = calState || { y: now.getFullYear(), m: now.getMonth(), sel: todayYMD() };
+  calState = calState || { y: now.getFullYear(), m: now.getMonth(), sel: todayYMD(), f: 'all' };
+  calState.f = calState.f || 'all';
   const years = range(now.getFullYear() - 2, now.getFullYear() + 1);
   view(`<div class="screen">
     <div class="backbar">${back('#/home')}<h1>Schedule</h1><span></span></div>
-    <p style="font-size:17px">Keep up with Stray Kids schedule easily using this calendar! Times show in <b>${esc(tzShort())}</b>.</p>
-    <button class="chip" style="background:none;font-size:22px;padding:14px 0" id="yr">${calState.y} ▾</button>
+    <p style="font-size:16px">Keep up with Stray Kids schedule easily using this calendar! Times show in <b>${esc(tzShort())}</b>.</p>
+    <button class="chip" style="background:none;font-size:22px;padding:12px 0" id="yr">${calState.y} ▾</button>
+    <div class="chips" id="sf">${SCH_FILTERS.map(([k, l]) => `<button class="chip sq ${calState.f === k ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+    <div class="months" id="months"></div>
     <div id="cal"></div>
     <div class="legend">${Object.entries({ E: 'event', S: 'show', R: 'release', A: 'anniversary', M: 'misc' }).map(([k, t]) => `<span><i style="background:${TYPE_COLOR[t]}">${k}</i>${t[0].toUpperCase() + t.slice(1)}</span>`).join('')}</div>
     <div id="daylist" class="day-list"></div>
     <p style="font-size:18px;margin:26px 0 10px">Add SKZ schedule to your calendar</p>
     <div class="btn-row" style="margin-top:0"><button class="btn outline sm" id="gcal">Google Calendar</button><button class="btn outline sm" id="acal">Apple Calendar</button></div>
   </div>`);
-  const draw = () => { calendar($('#cal'), calState.y, calState.m, { onPick: d => { calState.sel = d; draw(); }, sel: calState.sel, onNav: (y, m) => { calState.y = y; calState.m = m; draw(); } }); dayList(); $('#yr').textContent = calState.y + ' ▾'; };
-  const dayList = () => {
-    const occ = occurrences(calState.y, calState.y);
-    const sel = calState.sel && calState.sel.slice(0, 7) === `${calState.y}-${String(calState.m + 1).padStart(2, '0')}` ? calState.sel : null;
-    const items = sel ? occ.filter(o => o.local === sel) : occ.filter(o => o.local.slice(0, 7) === `${calState.y}-${String(calState.m + 1).padStart(2, '0')}`);
-    $('#daylist').innerHTML = `<p class="small muted" style="margin-top:6px">${sel ? niceDate(sel) : 'This month'}</p>` + (items.length ? items.map(o => `<div class="item"><i class="bar" style="background:${TYPE_COLOR[o.type]}"></i><div><b>${esc(o.title)}</b><p class="small muted">${sel ? '' : niceDate(o.local) + ' · '}${esc(o.timeLabel)}${o.kstLabel ? ' (' + o.kstLabel + ')' : ''}${o.members && o.members[0] !== 'ot8' ? ' · ' + o.members.map(memberName).join(', ') : ''}</p></div></div>`).join('') : `<p class="small muted" style="padding:12px 0">Nothing scheduled${sel ? ' on this day' : ''}. Know something we missed? <a href="#" class="red" id="sug">Suggest it</a></p>`);
+  const ym = () => `${calState.y}-${String(calState.m + 1).padStart(2, '0')}`;
+  const draw = () => {
+    const match = schMatch(calState.f), occ = occurrences(calState.y, calState.y).filter(match);
+    const withItems = new Set(occ.map(o => +o.local.slice(5, 7) - 1));
+    $('#months').innerHTML = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].map((l, i) => `<button class="${i === calState.m ? 'on' : ''} ${withItems.has(i) ? 'has' : ''}" data-mo="${i}">${l}</button>`).join('');
+    $$('[data-mo]').forEach(b => b.onclick = () => { calState.m = +b.dataset.mo; calState.sel = null; draw(); });
+    calendar($('#cal'), calState.y, calState.m, { filter: match, onPick: d => { calState.sel = calState.sel === d ? null : d; draw(); }, sel: calState.sel, onNav: (y, m) => { calState.y = y; calState.m = m; calState.sel = null; draw(); } });
+    $('#yr').textContent = calState.y + ' ▾';
+    dayList(occ);
+  };
+  const row = o => `<div class="item"><i class="bar" style="background:${TYPE_COLOR[o.type]}"></i><div class="${o.when < now && o.local < todayYMD() ? 'past' : ''}"><p class="small muted">${fmt(o.when, { weekday: 'short', day: 'numeric', month: 'short' })}</p><b>${esc(o.title)}</b><p class="small muted">${o.venue ? esc(o.venue) + (o.city ? ', ' + esc(o.city) : '') + ' · ' : ''}${esc(o.timeLabel)}${o.kstLabel ? ' (' + o.kstLabel + ')' : ''}${o.members && o.members[0] !== 'ot8' ? ' · ' + o.members.map(memberName).join(', ') : ''}</p></div></div>`;
+  const dayList = occ => {
+    let items, label;
+    if (calState.sel && calState.sel.startsWith(ym())) { items = occ.filter(o => o.local === calState.sel); label = niceDate(calState.sel); }
+    else if (calState.f === 'tour') {
+      const tours = [...new Set(occ.map(o => o.tour))];
+      $('#daylist').innerHTML = tours.length ? tours.map(t => { const its = occ.filter(o => o.tour === t); return `<div class="tour-head"><p class="tiny muted">WORLD TOUR · ${its.length} SHOWS</p><h2>${esc(t)}</h2><p class="small muted">${niceDate(its[0].local)} – ${niceDate(its[its.length - 1].local)}</p></div>${its.map(row).join('')}`; }).join('') : `<p class="small muted" style="padding:12px 0">No tour dates in ${calState.y}. Try another year.</p>`;
+      return;
+    } else { items = occ.filter(o => o.local.startsWith(ym())); label = new Date(calState.y, calState.m, 1).toLocaleDateString('en-US', { month: 'long' }); }
+    $('#daylist').innerHTML = `<p class="small muted" style="margin-top:6px">${label}</p>` + (items.length ? items.map(row).join('') : `<p class="small muted" style="padding:12px 0">Nothing scheduled. Know something we missed? <a href="#" class="red" id="sug">Suggest it</a></p>`);
     $('#sug') && ($('#sug').onclick = e => { e.preventDefault(); suggestionSheet(); });
   };
+  $$('#sf [data-f]').forEach(b => b.onclick = () => {
+    calState.f = b.dataset.f; calState.sel = null;
+    if (calState.f !== 'all') { const first = occurrences(calState.y, calState.y).filter(schMatch(calState.f)).find(o => o.when >= now) || occurrences(calState.y, calState.y).filter(schMatch(calState.f))[0]; if (first) calState.m = +first.local.slice(5, 7) - 1; }
+    $$('#sf [data-f]').forEach(x => x.classList.toggle('active', x === b)); draw();
+  });
   $('#yr').onclick = () => menu('Year', years.map(y => ({ v: String(y), label: String(y) })), String(calState.y), v => { calState.y = +v; calState.sel = null; draw(); });
   $('#gcal').onclick = () => addToCalendar('google');
   $('#acal').onclick = () => addToCalendar('apple');
   draw();
 });
-function calendar(el, y, m, { mini = false, onPick, sel, onNav } = {}) {
+function calendar(el, y, m, { mini = false, onPick, sel, onNav, filter } = {}) {
   const first = new Date(y, m, 1), start = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-  const occ = occurrences(y, y), byDay = {};
+  const occ = occurrences(y, y).filter(filter || (() => true)), byDay = {};
   occ.forEach(o => { (byDay[o.local] = byDay[o.local] || []).push(o); });
   const cells = [], today = todayYMD();
   const prevDays = new Date(y, m, 0).getDate();
@@ -495,7 +596,8 @@ route('/comeback', 'comeback', () => {
   const list = C.filter(c => cbState.filter === 'all' || c.id === cbState.filter).filter(c => c.title.toLowerCase().includes(cbState.q.toLowerCase()));
   if (cbState.asc) list.reverse();
   view(`<div class="screen">
-    <div class="topbar"><h1>Comeback Hub</h1><div class="icons"><a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><button class="icon-btn" id="sug" aria-label="Suggest an update">${I.bulb}</button></div></div>
+    <div class="topbar"><h1>Comeback Hub</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><button class="icon-btn" id="sug" aria-label="Suggest an update">${I.bulb}</button></div></div>
+    ${countdownCard()}
     <div class="subhead"><a href="#" class="link-u" data-info="comeback">${I.info} What is a comeback?</a><a class="skzlog-link" href="#/skzlog">SKZLOG</a></div>
     <div class="chips" style="align-items:center">
       <button class="chip sq ${cbState.filter === 'all' ? 'active' : ''}" data-f="all">All${cbState.filter === 'all' ? ' <span class="x">✕</span>' : ''}</button>
@@ -509,6 +611,7 @@ route('/comeback', 'comeback', () => {
   $('#sort').onclick = () => { cbState.asc = !cbState.asc; render(); };
   $('#q').oninput = e => { cbState.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); };
   $('#sug').onclick = () => suggestionSheet();
+  bindBell(); bindCountdown();
 });
 function suggestionSheet(kind = 'schedule') {
   const chips = ['ot8', ...D.content.members.map(m => m.id)];

@@ -25,7 +25,7 @@ Edit these files on GitHub (open the file, click the pencil, then Commit):
 | --- | --- |
 | `data/schedule.json` | Calendar items. Use Korea time (KST). |
 | `data/updates.json` | Hand-picked Catch Up posts (Instagram, news). |
-| `data/content.json` | Members, discography, lives, comebacks, events. |
+| `data/content.json` | Members, discography, lives, comebacks, events. Every release in `discography` shows up in the Comeback Hub automatically. Add one line there for a new album. Use `comebacks` only for extra detail (milestones, checklist, content). |
 
 `data/feed.json` and `data/schedule.ics` update themselves through the **Update feed and calendar** GitHub Action. Don't edit them by hand.
 

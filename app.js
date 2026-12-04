@@ -591,17 +591,33 @@ route('/live/:id/transcript', null, id => liveScreen(id, 'transcript'));
 
 // ---------- Comeback Hub ----------
 let cbState = { filter: 'all', q: '', asc: false };
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Every release in the discography becomes a comeback card, merged with richer entries from content.comebacks.
+function allComebacks() {
+  const extra = D.content.comebacks || [];
+  const fromDisc = D.content.discography.map(d => {
+    const rich = extra.find(c => c.title.toLowerCase() === d.title.toLowerCase()) || {};
+    return { id: slug(d.title), type: d.type, year: d.year, songs: d.songs, tracks: d.tracks, label: `${d.type} | ${d.year} | ${d.songs} song${d.songs > 1 ? 's' : ''}`, ...rich, title: d.title };
+  });
+  const others = extra.filter(c => !fromDisc.some(d => d.title.toLowerCase() === c.title.toLowerCase())).map(c => ({ type: 'Album', ...c }));
+  return [...fromDisc, ...others].sort((a, b) => (b.year || +(b.label.match(/20\d\d/) || [0])[0]) - (a.year || +(a.label.match(/20\d\d/) || [0])[0]));
+}
+const CB_TYPES = [['all', 'All'], ['album', 'Albums'], ['ep', 'EPs'], ['single', 'Singles'], ['mixtape', 'Mixtapes']];
+const cbMatch = (c, f) => f === 'all' || (f === 'mixtape' ? /mixtape/i.test(c.title) : (c.type || '').toLowerCase().includes(f) && !(f === 'album' && /mixtape/i.test(c.title)));
+function justDropped() { return D.feed.filter(v => /M\/V|MV|Official Video/i.test(v.title) && Date.now() - new Date(v.published) < 30 * DAY).slice(0, 3); }
 route('/comeback', 'comeback', () => {
-  const C = D.content.comebacks;
-  const list = C.filter(c => cbState.filter === 'all' || c.id === cbState.filter).filter(c => c.title.toLowerCase().includes(cbState.q.toLowerCase()));
+  const C = allComebacks();
+  const list = C.filter(c => cbMatch(c, cbState.filter)).filter(c => c.title.toLowerCase().includes(cbState.q.toLowerCase()));
   if (cbState.asc) list.reverse();
+  const jd = justDropped();
   view(`<div class="screen">
     <div class="topbar"><h1>Comeback Hub</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><button class="icon-btn" id="sug" aria-label="Suggest an update">${I.bulb}</button></div></div>
     ${countdownCard()}
+    ${jd.length ? `<h3 style="margin:4px 0 10px">Just dropped</h3>${jd.map(v => `<a class="list-card mini" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(v.link)}"><div class="thumbbox" style="background:${tileColor(v.title)}">NEW M/V</div><div><h3>${esc(v.title.replace(/\s*#\S+/g, ''))}</h3><p class="small muted">${timeAgo(v.published)} · YouTube</p></div></a>`).join('')}` : ''}
     <div class="subhead"><a href="#" class="link-u" data-info="comeback">${I.info} What is a comeback?</a><a class="skzlog-link" href="#/skzlog">SKZLOG</a></div>
     <div class="chips" style="align-items:center">
       <button class="chip sq ${cbState.filter === 'all' ? 'active' : ''}" data-f="all">All${cbState.filter === 'all' ? ' <span class="x">✕</span>' : ''}</button>
-      ${C.map(c => `<button class="chip sq ${cbState.filter === c.id ? 'active' : ''}" data-f="${c.id}">${esc(c.title)}</button>`).join('')}
+      ${CB_TYPES.slice(1).map(([k, l]) => `<button class="chip sq ${cbState.filter === k ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}
       <button class="icon-btn" id="sort" aria-label="Reverse order" style="flex:none">${I.sort}</button>
     </div>
     <label class="search">${I.search}<input id="q" placeholder="Search" value="${esc(cbState.q)}"></label>
@@ -638,7 +654,7 @@ function suggestionSheet(kind = 'schedule') {
   });
 }
 route('/comeback/:id', 'comeback', id => {
-  const c = D.content.comebacks.find(x => x.id === id); if (!c) return go('/comeback');
+  const c = allComebacks().find(x => x.id === id); if (!c) return go('/comeback');
   const st = c._f || 'all';
   const ck = S.checklists[id] || { items: c.checklist || ['Buy the album', 'Stream the MV on YouTube', 'Stream on Spotify', 'Vote on music shows'], done: [] };
   const show = s => st === 'all' || st === s;
@@ -647,7 +663,7 @@ route('/comeback/:id', 'comeback', id => {
   view(`<div class="screen">
     <div class="backbar">${back('#/comeback')}<h1>${esc(c.title)}</h1><span></span></div>
     <div class="chips">${[['all', 'All'], ['stream', 'Stream & Buy'], ['voting', 'Voting'], ['milestones', 'Milestones'], ['content', 'Content']].map(([k, l]) => `<button class="chip sq ${st === k ? 'active' : ''}" data-s="${k}">${l}${st === k && k === 'all' ? ' <span class="x">✕</span>' : ''}</button>`).join('')}</div>
-    ${show('stream') ? `<div class="card">${art(c.title, { tall: true, image: c.image })}<div class="card-body"><h2>“${esc(c.title)}” out now!</h2><div class="card-meta">${c.releaseDate ? 'Release date: ' + c.releaseDate.replace(/-/g, '') + ' | ' : ''}${c.songs} songs</div>
+    ${show('stream') ? `<div class="card">${art(c.title, { tall: true, image: c.image })}<div class="card-body"><h2>“${esc(c.title)}” out now!</h2><div class="card-meta">${c.releaseDate ? 'Release date: ' + c.releaseDate.replace(/-/g, '') + ' | ' : ''}${c.songs} songs</div>${c.tracks ? `<ol class="small" style="color:#ddd;margin:10px 0 0;padding-left:18px;line-height:1.6">${c.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
       <a class="btn primary sm" style="margin-top:14px" target="_blank" rel="noopener" href="https://www.google.com/search?q=${enc(q + ' album buy official')}">Buy Now</a></div></div>
     <div class="list-card"><h2 style="color:#fff">Stream “${esc(c.title)}” now!</h2><div class="row-between"><span class="card-meta" style="margin:0">YouTube, Spotify: Stray Kids</span><span class="small">${c.releaseDate ? mdY(c.releaseDate) : ''}</span></div>
       <a href="#" class="link-u small" data-info="streaming" style="margin-top:12px">${I.info} What is streaming?</a>

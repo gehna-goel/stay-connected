@@ -184,6 +184,10 @@ window.addEventListener('hashchange', render);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-back]');
   if (b) { e.preventDefault(); history.length > 1 ? history.back() : go(b.dataset.back.replace('#', '')); return; }
+  const pl = e.target.closest('[data-play]');
+  if (pl) { e.preventDefault(); playVideo(pl.dataset.play, pl.dataset.title || ''); return; }
+  const il = e.target.closest('[data-inline]');
+  if (il) { e.preventDefault(); const t = D.content.lives.find(x => x.youtubeId === il.dataset.inline); inlinePlayer(il, il.dataset.inline, t ? t.title : ''); return; }
   const inf = e.target.closest('[data-info]');
   if (inf) { e.preventDefault(); const [t, body] = INFO[inf.dataset.info]; info(t, body); }
 });
@@ -277,6 +281,18 @@ route('/onboarding/:n', null, n => {
   }
 });
 
+// ---------- In-app YouTube player ----------
+const ytId = link => { const m = String(link || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+function embedSrc(id) { return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`; }
+function playVideo(id, title = '') {
+  overlay.classList.remove('pop-mode');
+  openOverlay(`<div class="player" role="dialog" aria-label="Video player"><div class="row-between" style="margin-bottom:10px"><b class="small" style="flex:1;padding-right:10px">${esc(title)}</b><button data-close aria-label="Close">${I.close}</button></div>
+    <div class="frame"><iframe src="${embedSrc(id)}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="link-u small" style="margin-top:12px" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Not playing? Open on YouTube</a></div>`);
+}
+// Click-to-load inline player: shows our own card until the fan taps play.
+function inlinePlayer(el, id, title) { el.outerHTML = `<div class="frame" style="margin:12px 0"><iframe src="${embedSrc(id)}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`; }
+
 // ---------- Catch Up (Home) ----------
 function allUpdates() {
   const manual = D.updates.map((u, i) => ({ ...u, id: 'u' + i + '-' + hashStr(u.title) }));
@@ -308,6 +324,7 @@ route('/home', 'home', () => {
     <div class="chips">${ranges.map(([v, l]) => `<button class="chip ${homeState.range === v ? 'active' : ''}" data-r="${v}">${l}</button>`).join('')}</div>
     <div class="counts">${kinds.map(([v, l]) => `<button class="count ${homeState.kind === v ? 'active' : ''}" data-k="${v}"><b>${count(v)}</b><span>${l}</span></button>`).join('')}</div>
     ${nextUp()}
+    ${igStrip()}
     <div id="feed">${shown.length ? shown.slice(0, 30).map(updateCard).join('') : `<div class="empty"><b>You’re all caught up 🎉</b>Nothing new ${homeState.range === 'today' ? 'today' : 'here'}.<br><br><button class="btn outline sm" data-r="all">See all updates</button></div>`}</div>
     ${shown.length > 30 ? `<a class="text-link" href="#" id="more">Still catching up? View more</a>` : ''}
     <p class="footer-note">${D.feedUpdated ? 'YouTube uploads updated ' + timeAgo(D.feedUpdated) : 'New YouTube uploads appear here automatically.'}<br>Fan-made app. Not affiliated with JYP Entertainment.</p>
@@ -318,6 +335,11 @@ route('/home', 'home', () => {
   $('#more') && ($('#more').onclick = e => { e.preventDefault(); $('#feed').innerHTML = shown.map(updateCard).join(''); e.target.remove(); bindUpdateCards(); });
   bindUpdateCards();
 });
+function igStrip() {
+  const accts = [{ name: 'Stray Kids', h: D.content.groupInstagram, c: '#e8150b' }, ...D.content.members.filter(m => m.instagram).map(m => ({ name: m.name, h: m.instagram, c: m.color }))];
+  return `<div class="row-between" style="margin:2px 0 8px"><b style="font-size:15px">On Instagram</b><span class="tiny muted">Opens Instagram</span></div>
+    <div class="ig-strip">${accts.map(a => `<a href="https://www.instagram.com/${a.h}/" target="_blank" rel="noopener" aria-label="${esc(a.name)} on Instagram"><span class="ig-ring"><span class="avatar" style="background:${a.c};width:52px;height:52px;margin:0;font-size:15px">${esc(initials(a.name))}</span></span><small>${esc(a.name)}</small></a>`).join('')}</div>`;
+}
 function nextUp() {
   const y = new Date().getFullYear();
   const up = occurrences(y, y + 1).filter(o => o.when > new Date(Date.now() - DAY / 2))[0];
@@ -331,7 +353,7 @@ function updateCard(u) {
   const kindLabel = { post: 'POST', live: 'LIVE', video: 'VIDEO', news: 'NEWS' }[u.kind] || '';
   const actions = u.kind === 'live' || u.kind === 'video'
     ? `<div class="btn-row auto"><button class="btn primary sm" data-open="${u.id}">${I.play.replace('fill="#fff"', 'fill="#fff" width="16" height="16"')} Watch Now</button><button class="btn grey sm ${isSaved('update', u.id) ? 'on' : ''}" style="width:44px;height:40px;font-size:24px" data-save="${u.id}" aria-label="Save">+</button></div>`
-    : `<div class="btn-row auto"><button class="btn grey sm ${isSaved('update', u.id) ? 'on' : ''}" style="width:44px;height:40px;font-size:24px" data-save="${u.id}" aria-label="Save">+</button></div>`;
+    : `<div class="btn-row auto">${/instagram\.com/.test(u.link || '') ? `<a class="btn outline sm" href="${esc(u.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on Instagram</a>` : ''}<button class="btn grey sm ${isSaved('update', u.id) ? 'on' : ''}" style="width:44px;height:40px;font-size:24px" data-save="${u.id}" aria-label="Save">+</button></div>`;
   return `<article class="card" data-open="${u.id}" style="cursor:pointer">${art(u.title, { kind: kindLabel, play: u.kind === 'live' || u.kind === 'video', image: u.image })}
     <div class="card-body"><h3>${esc(u.title)}</h3><div class="card-meta">${esc(u.source || '')}</div><div class="card-date">${mdY(u.date)}</div>${actions}</div></article>`;
 }
@@ -340,7 +362,7 @@ function bindUpdateCards() {
   $$('[data-save]').forEach(b => b.onclick = e => { e.stopPropagation(); const u = all.find(x => x.id === b.dataset.save); toggleSaved({ type: 'update', id: u.id, title: u.title, link: u.link || '', liveId: u.liveId || '' }); b.classList.toggle('on', isSaved('update', u.id)); });
   $$('[data-open]').forEach(b => b.onclick = e => {
     e.stopPropagation(); const u = all.find(x => x.id === b.dataset.open); if (!u) return;
-    if (u.liveId) go('/live/' + u.liveId); else if (u.link) window.open(u.link, '_blank', 'noopener'); else toast('More details coming soon');
+    const vid = ytId(u.link); if (u.liveId) go('/live/' + u.liveId); else if (vid) playVideo(vid, u.title); else if (u.link) window.open(u.link, '_blank', 'noopener'); else toast('More details coming soon');
   });
 }
 
@@ -356,7 +378,7 @@ function notifList() {
   });
   D.feed.slice(0, 20).forEach(v => {
     const t = new Date(v.published).getTime();
-    if (now - t < 7 * DAY) out.push({ time: t, text: 'New video: ' + v.title.replace(/\s*#\S+/g, '').trim(), sub: timeAgo(v.published), href: v.link, ext: true });
+    if (now - t < 7 * DAY) out.push({ time: t, text: 'New video: ' + v.title.replace(/\s*#\S+/g, '').trim(), sub: timeAgo(v.published), href: '#', play: v.id });
   });
   return out.sort((a, b) => b.time - a.time).slice(0, 15);
 }
@@ -367,11 +389,11 @@ function openNotifs() {
   const list = notifList();
   overlay.classList.add('pop-mode');
   openOverlay(`<div class="notif" role="dialog" aria-label="Notifications"><div class="notif-h"><b>Notifications (${list.length})</b><button id="markall">Mark all as read</button></div>
-    ${list.length ? list.map(n => `<a href="${esc(n.href)}" ${n.ext ? 'target="_blank" rel="noopener"' : ''} class="${n.time > S.notifSeen ? 'unread' : ''}">${esc(n.text)}<small>${esc(n.sub)}</small></a>`).join('') : '<div class="n">You’re all caught up. New lives, uploads and comebacks will show up here.</div>'}
+    ${list.length ? list.map(n => `<a href="${esc(n.href)}" ${n.play ? `data-play="${n.play}" data-title="${esc(n.text.replace(/^New video: /, ''))}"` : ''} class="${n.time > S.notifSeen ? 'unread' : ''}">${esc(n.text)}<small>${esc(n.sub)}</small></a>`).join('') : '<div class="n">You’re all caught up. New lives, uploads and comebacks will show up here.</div>'}
     <div class="notif-foot"><span>Alert me before lives &amp; comebacks<br><span style="color:#888">Works while the app is open</span></span><button class="switch ${S.alerts ? 'on' : ''}" id="alertsw" aria-label="Toggle alerts" aria-pressed="${S.alerts}"></button></div></div>`, {
     onOpen: el => {
       $('#markall', el).onclick = () => { S.notifSeen = Date.now(); save(); closeOverlay(); render(); };
-      $$('a', el).forEach(a => a.addEventListener('click', () => { S.notifSeen = Date.now(); save(); setTimeout(closeOverlay, 0); }));
+      $$('a', el).forEach(a => a.addEventListener('click', () => { S.notifSeen = Date.now(); save(); if (!a.dataset.play) setTimeout(closeOverlay, 0); }));
       $('#alertsw', el).onclick = async () => {
         if (!S.alerts && 'Notification' in window && Notification.permission !== 'granted') { const r = await Notification.requestPermission(); if (r !== 'granted') { toast('Allow notifications in your browser first'); return; } }
         S.alerts = !S.alerts; save(); $('#alertsw', el).classList.toggle('on', S.alerts); toast(S.alerts ? 'Alerts on' : 'Alerts off');
@@ -560,7 +582,7 @@ function liveScreen(id, mode) {
   if (mode === 'transcript') {
     const text = S.transcripts[id] ?? l.transcript ?? '';
     view(`<div class="screen"><div class="row-between" style="margin-bottom:12px"><button class="icon-btn" data-back="#/live/${id}" aria-label="Close">${I.close}</button><span class="small">${esc(l.title.replace(/^.*?"/, '').replace(/"$/, ''))}</span></div>
-      <a class="video" href="${ytSearch('Stray Kids ' + l.title)}" target="_blank" rel="noopener" style="background:${art(l.title).match(/linear-gradient\([^)]*\)/)[0]}"><div class="play">${I.play}</div></a>
+      <a class="video" ${l.youtubeId ? `href="#" data-inline="${l.youtubeId}"` : `href="${ytSearch('Stray Kids ' + l.title)}" target="_blank" rel="noopener"`} style="background:${art(l.title).match(/linear-gradient\([^)]*\)/)[0]}"><div class="play">${I.play}</div></a>
       <div class="row-between" style="margin:14px 0"><b class="red">Incorrect translations? Edit them easily</b><button class="link-u small" id="edit">Edit</button></div>
       ${text ? `<div class="transcript" id="tx">${esc(text)}</div>` : '<div class="empty"><b>No translation yet</b>Be the first to add one.</div>'}
       ${S.transcripts[id] ? '<button class="link-u small" id="reset" style="margin-top:16px">Reset to original</button>' : ''}</div>`);
@@ -578,7 +600,7 @@ function liveScreen(id, mode) {
   view(`<div class="screen"><div class="backbar">${back('#/lives')}<h1>${full ? 'Full Live' : 'Live Recap'}</h1><span></span></div>
     <p class="small">${full ? 'Full ' : 'Here is a quick recap of '}${esc(l.title)}</p>
     <div class="row-between small" style="margin-top:14px"><span>Date: ${mdY(l.date)}</span><span>Duration: ${esc(full ? (l.duration || 'n/a') : (l.recapDuration || 'n/a'))}</span></div>
-    <a class="video" href="${full ? ytSearch('Stray Kids ' + l.title) : '#/live/' + id + '/transcript'}" ${full ? 'target="_blank" rel="noopener"' : ''} style="background:${grad}"><div class="play">${I.play}</div></a>
+    <a class="video" ${full && l.youtubeId ? `href="#" data-inline="${l.youtubeId}"` : `href="${full ? ytSearch('Stray Kids ' + l.title) : '#/live/' + id + '/transcript'}" ${full ? 'target="_blank" rel="noopener"' : ''}`} style="background:${grad}"><div class="play">${I.play}</div></a>
     ${full ? '' : (l.keyMoments ? `<b>Key Moments:</b><ul class="bullets">${l.keyMoments.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : '<div class="empty"><b>Recap coming soon</b>Highlights for this live haven’t been added yet.</div>')}
     ${!full && (l.transcript || S.transcripts[id]) ? `<a class="link-u small" href="#/live/${id}/transcript" style="margin-bottom:14px">Read the English translation</a>` : ''}
     <a class="btn primary block" href="${full ? '#/live/' + id : '#/live/' + id + '/full'}" style="margin-top:10px">${full ? 'Watch Highlights' : 'Watch Full Live'}</a>
@@ -614,7 +636,7 @@ route('/comeback', 'comeback', () => {
   view(`<div class="screen">
     <div class="topbar"><h1>Comeback Hub</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><button class="icon-btn" id="sug" aria-label="Suggest an update">${I.bulb}</button></div></div>
     ${countdownCard()}
-    ${jd.length ? `<h3 style="margin:4px 0 10px">Just dropped</h3>${jd.map(v => `<a class="list-card mini" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(v.link)}"><div class="thumbbox" style="background:${tileColor(v.title)}">NEW M/V</div><div><h3>${esc(v.title.replace(/\s*#\S+/g, ''))}</h3><p class="small muted">${timeAgo(v.published)} · YouTube</p></div></a>`).join('')}` : ''}
+    ${jd.length ? `<h3 style="margin:4px 0 10px">Just dropped</h3>${jd.map(v => `<a class="list-card mini" style="text-decoration:none" href="#" data-play="${v.id}" data-title="${esc(v.title.replace(/\s*#\S+/g, ''))}"><div class="thumbbox" style="background:${tileColor(v.title)}">NEW M/V</div><div><h3>${esc(v.title.replace(/\s*#\S+/g, ''))}</h3><p class="small muted">${timeAgo(v.published)} · YouTube</p></div></a>`).join('')}` : ''}
     <div class="subhead"><a href="#" class="link-u" data-info="comeback">${I.info} What is a comeback?</a><a class="skzlog-link" href="#/skzlog">SKZLOG</a></div>
     <div class="chips" style="align-items:center">
       <button class="chip sq ${cbState.filter === 'all' ? 'active' : ''}" data-f="all">All${cbState.filter === 'all' ? ' <span class="x">✕</span>' : ''}</button>

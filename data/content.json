@@ -1,7 +1,28 @@
 {
   "members": [
-    { "id": "bangchan", "name": "Bangchan", "korean": "방찬", "birthName": "Christopher Bang", "birthday": "1997-10-03", "unit": "3RACHA", "role": "Leader", "color": "#8DA2CC", "facts": [] },
-    { "id": "leeknow", "name": "Lee Know", "korean": "리노", "birthName": "Lee Minho", "birthday": "1998-10-25", "unit": "Danceracha", "role": "Main dancer, Sub vocalist, Sub rapper", "zodiac": "Scorpio", "instagram": "t.leeknowsaurus", "color": "#E89C8A",
+    {
+      "id": "bangchan",
+      "name": "Bangchan",
+      "korean": "방찬",
+      "birthName": "Christopher Bang",
+      "birthday": "1997-10-03",
+      "unit": "3RACHA",
+      "role": "Leader",
+      "color": "#8DA2CC",
+      "facts": [],
+      "instagram": "gnabnahc"
+    },
+    {
+      "id": "leeknow",
+      "name": "Lee Know",
+      "korean": "리노",
+      "birthName": "Lee Minho",
+      "birthday": "1998-10-25",
+      "unit": "Danceracha",
+      "role": "Main dancer, Sub vocalist, Sub rapper",
+      "zodiac": "Scorpio",
+      "instagram": "t.leeknowsaurus",
+      "color": "#E89C8A",
       "facts": [
         "He was born in Gimpo, South Korea",
         "He speaks basic Japanese and basic English",
@@ -10,15 +31,76 @@
         "His hobbies are hiking, choreographing, cooking and watching movies",
         "He is the 4D personality of the group",
         "He has 3 cats, Soonie, Doongie and Dori, that he calls his brothers"
-      ] },
-    { "id": "changbin", "name": "Changbin", "korean": "창빈", "birthName": "Seo Changbin", "birthday": "1999-08-11", "unit": "3RACHA", "color": "#F0C04C", "facts": [] },
-    { "id": "hyunjin", "name": "Hyunjin", "korean": "현진", "birthName": "Hwang Hyunjin", "birthday": "2000-03-20", "unit": "Danceracha", "color": "#F497C6", "facts": [] },
-    { "id": "han", "name": "Han", "korean": "한", "birthName": "Han Jisung", "birthday": "2000-09-14", "unit": "3RACHA", "color": "#A9CF6C", "facts": [] },
-    { "id": "felix", "name": "Felix", "korean": "필릭스", "birthName": "Lee Felix", "birthday": "2000-09-15", "unit": "Danceracha", "color": "#F7D774", "facts": [] },
-    { "id": "seungmin", "name": "Seungmin", "korean": "승민", "birthName": "Kim Seungmin", "birthday": "2000-09-22", "unit": "Vocalracha", "color": "#9FD3E8", "facts": [] },
-    { "id": "in", "name": "I.N", "korean": "아이엔", "birthName": "Yang Jeongin", "birthday": "2001-02-08", "unit": "Vocalracha", "role": "Maknae (youngest)", "instagram": "i.2.n.8", "color": "#C9A7F0", "facts": [] }
+      ]
+    },
+    {
+      "id": "changbin",
+      "name": "Changbin",
+      "korean": "창빈",
+      "birthName": "Seo Changbin",
+      "birthday": "1999-08-11",
+      "unit": "3RACHA",
+      "color": "#F0C04C",
+      "facts": [],
+      "instagram": "jutdwae"
+    },
+    {
+      "id": "hyunjin",
+      "name": "Hyunjin",
+      "korean": "현진",
+      "birthName": "Hwang Hyunjin",
+      "birthday": "2000-03-20",
+      "unit": "Danceracha",
+      "color": "#F497C6",
+      "facts": [],
+      "instagram": "hynjinnnn"
+    },
+    {
+      "id": "han",
+      "name": "Han",
+      "korean": "한",
+      "birthName": "Han Jisung",
+      "birthday": "2000-09-14",
+      "unit": "3RACHA",
+      "color": "#A9CF6C",
+      "facts": [],
+      "instagram": "_doolsetnet"
+    },
+    {
+      "id": "felix",
+      "name": "Felix",
+      "korean": "필릭스",
+      "birthName": "Lee Felix",
+      "birthday": "2000-09-15",
+      "unit": "Danceracha",
+      "color": "#F7D774",
+      "facts": [],
+      "instagram": "yong.lixx"
+    },
+    {
+      "id": "seungmin",
+      "name": "Seungmin",
+      "korean": "승민",
+      "birthName": "Kim Seungmin",
+      "birthday": "2000-09-22",
+      "unit": "Vocalracha",
+      "color": "#9FD3E8",
+      "facts": [],
+      "instagram": "miniverse.__"
+    },
+    {
+      "id": "in",
+      "name": "I.N",
+      "korean": "아이엔",
+      "birthName": "Yang Jeongin",
+      "birthday": "2001-02-08",
+      "unit": "Vocalracha",
+      "role": "Maknae (youngest)",
+      "instagram": "i.2.n.8",
+      "color": "#C9A7F0",
+      "facts": []
+    }
   ],
-
   "about": {
     "name": "Stray Kids (스트레이 키즈)",
     "debut": "March 25, 2018",
@@ -26,72 +108,323 @@
     "lightstick": "Nachimbong",
     "lore": "Stray Kids, often shortened to SKZ, is an 8-member boy group formed under JYP Entertainment in 2017. The group was created through the reality survival show of the same name, which aired from October to December 2017 across 10 episodes. SKZ released a pre-debut mini album, Mixtape, in January 2018, and made their official debut on March 25, 2018 with the title track District 9 and the mini album I am NOT."
   },
-
   "discography": [
-    { "title": "DO IT", "type": "EP", "year": 2025, "songs": 5, "tracks": ["Do It", "DIVINE", "Holiday", "Photobook", "Do It (Festival Version)"] },
-    { "title": "In The Dark", "type": "Single", "year": 2025, "songs": 1 },
-    { "title": "KARMA", "type": "Album", "year": 2025, "songs": 11 },
-    { "title": "Hollow", "type": "EP", "year": 2025, "songs": 5 },
-    { "title": "Mixtape: dominATE", "type": "EP", "year": 2025, "songs": 5 },
-    { "title": "HOP", "type": "Album", "year": 2024, "songs": 12 },
-    { "title": "GIANT", "type": "Album", "year": 2024, "songs": 10 },
-    { "title": "ATE", "type": "Album", "year": 2024, "songs": 8 },
-    { "title": "Why?", "type": "Single", "year": 2023, "songs": 1 },
-    { "title": "ROCKSTAR", "type": "Album", "year": 2023, "songs": 8 },
-    { "title": "Social Path / Superbowl", "type": "EP", "year": 2023, "songs": 5 },
-    { "title": "5-STAR", "type": "Album", "year": 2023, "songs": 12 },
-    { "title": "The Sound", "type": "Album", "year": 2023, "songs": 10 },
-    { "title": "SKZ-REPLAY", "type": "Album", "year": 2022, "songs": 25 },
-    { "title": "MAXIDENT", "type": "Album", "year": 2022, "songs": 8 },
-    { "title": "Mixtape: Time Out", "type": "Single", "year": 2022, "songs": 1 },
-    { "title": "CIRCUS", "type": "EP", "year": 2022, "songs": 6 },
-    { "title": "ODDINARY", "type": "Album", "year": 2022, "songs": 7 },
-    { "title": "SKZ2021", "type": "Album", "year": 2021, "songs": 14 },
-    { "title": "Christmas EveL", "type": "EP", "year": 2021, "songs": 4 },
-    { "title": "Scars", "type": "Single", "year": 2021, "songs": 3 },
-    { "title": "NOEASY", "type": "Album", "year": 2021, "songs": 14 },
-    { "title": "Mixtape: OH", "type": "Single", "year": 2021, "songs": 1 },
-    { "title": "GOING DUMB", "type": "Single", "year": 2021, "songs": 2 },
-    { "title": "ALL IN", "type": "Album", "year": 2020, "songs": 7 },
-    { "title": "IN LIFE", "type": "Album", "year": 2020, "songs": 17 },
-    { "title": "POP OUT BOY! Part.1", "type": "Single", "year": 2020, "songs": 2 },
-    { "title": "GO LIVE", "type": "Album", "year": 2020, "songs": 14 },
-    { "title": "TOP", "type": "Single", "year": 2020, "songs": 2 },
-    { "title": "Mixtape: On Track", "type": "Single", "year": 2020, "songs": 1 },
-    { "title": "SKZ2020", "type": "Album", "year": 2020, "songs": 24 },
-    { "title": "Mixtape: Gone Days", "type": "Single", "year": 2019, "songs": 1 },
-    { "title": "Clé: LEVANTER", "type": "Album", "year": 2019, "songs": 7 },
-    { "title": "Extraordinary you Pt.7", "type": "Single", "year": 2019, "songs": 1 },
-    { "title": "Double Knot", "type": "Single", "year": 2019, "songs": 1 },
-    { "title": "Clé 2: Yellow Wood", "type": "Album", "year": 2019, "songs": 7 },
-    { "title": "Clé 1: MIROH", "type": "Album", "year": 2019, "songs": 7 },
-    { "title": "I AM YOU", "type": "Album", "year": 2018, "songs": 7 },
-    { "title": "I AM WHO", "type": "Album", "year": 2018, "songs": 7 },
-    { "title": "I AM NOT", "type": "Album", "year": 2018, "songs": 7 },
-    { "title": "MIXTAPE", "type": "Pre Debut Album", "year": 2018, "songs": 7 },
-    { "title": "HELLEVATOR", "type": "Single", "year": 2018, "songs": 1 }
+    {
+      "title": "DO IT",
+      "type": "EP",
+      "year": 2025,
+      "songs": 5,
+      "tracks": [
+        "Do It",
+        "DIVINE",
+        "Holiday",
+        "Photobook",
+        "Do It (Festival Version)"
+      ]
+    },
+    {
+      "title": "In The Dark",
+      "type": "Single",
+      "year": 2025,
+      "songs": 1
+    },
+    {
+      "title": "KARMA",
+      "type": "Album",
+      "year": 2025,
+      "songs": 11
+    },
+    {
+      "title": "Hollow",
+      "type": "EP",
+      "year": 2025,
+      "songs": 5
+    },
+    {
+      "title": "Mixtape: dominATE",
+      "type": "EP",
+      "year": 2025,
+      "songs": 5
+    },
+    {
+      "title": "HOP",
+      "type": "Album",
+      "year": 2024,
+      "songs": 12
+    },
+    {
+      "title": "GIANT",
+      "type": "Album",
+      "year": 2024,
+      "songs": 10
+    },
+    {
+      "title": "ATE",
+      "type": "Album",
+      "year": 2024,
+      "songs": 8
+    },
+    {
+      "title": "Why?",
+      "type": "Single",
+      "year": 2023,
+      "songs": 1
+    },
+    {
+      "title": "ROCKSTAR",
+      "type": "Album",
+      "year": 2023,
+      "songs": 8
+    },
+    {
+      "title": "Social Path / Superbowl",
+      "type": "EP",
+      "year": 2023,
+      "songs": 5
+    },
+    {
+      "title": "5-STAR",
+      "type": "Album",
+      "year": 2023,
+      "songs": 12
+    },
+    {
+      "title": "The Sound",
+      "type": "Album",
+      "year": 2023,
+      "songs": 10
+    },
+    {
+      "title": "SKZ-REPLAY",
+      "type": "Album",
+      "year": 2022,
+      "songs": 25
+    },
+    {
+      "title": "MAXIDENT",
+      "type": "Album",
+      "year": 2022,
+      "songs": 8
+    },
+    {
+      "title": "Mixtape: Time Out",
+      "type": "Single",
+      "year": 2022,
+      "songs": 1
+    },
+    {
+      "title": "CIRCUS",
+      "type": "EP",
+      "year": 2022,
+      "songs": 6
+    },
+    {
+      "title": "ODDINARY",
+      "type": "Album",
+      "year": 2022,
+      "songs": 7
+    },
+    {
+      "title": "SKZ2021",
+      "type": "Album",
+      "year": 2021,
+      "songs": 14
+    },
+    {
+      "title": "Christmas EveL",
+      "type": "EP",
+      "year": 2021,
+      "songs": 4
+    },
+    {
+      "title": "Scars",
+      "type": "Single",
+      "year": 2021,
+      "songs": 3
+    },
+    {
+      "title": "NOEASY",
+      "type": "Album",
+      "year": 2021,
+      "songs": 14
+    },
+    {
+      "title": "Mixtape: OH",
+      "type": "Single",
+      "year": 2021,
+      "songs": 1
+    },
+    {
+      "title": "GOING DUMB",
+      "type": "Single",
+      "year": 2021,
+      "songs": 2
+    },
+    {
+      "title": "ALL IN",
+      "type": "Album",
+      "year": 2020,
+      "songs": 7
+    },
+    {
+      "title": "IN LIFE",
+      "type": "Album",
+      "year": 2020,
+      "songs": 17
+    },
+    {
+      "title": "POP OUT BOY! Part.1",
+      "type": "Single",
+      "year": 2020,
+      "songs": 2
+    },
+    {
+      "title": "GO LIVE",
+      "type": "Album",
+      "year": 2020,
+      "songs": 14
+    },
+    {
+      "title": "TOP",
+      "type": "Single",
+      "year": 2020,
+      "songs": 2
+    },
+    {
+      "title": "Mixtape: On Track",
+      "type": "Single",
+      "year": 2020,
+      "songs": 1
+    },
+    {
+      "title": "SKZ2020",
+      "type": "Album",
+      "year": 2020,
+      "songs": 24
+    },
+    {
+      "title": "Mixtape: Gone Days",
+      "type": "Single",
+      "year": 2019,
+      "songs": 1
+    },
+    {
+      "title": "Clé: LEVANTER",
+      "type": "Album",
+      "year": 2019,
+      "songs": 7
+    },
+    {
+      "title": "Extraordinary you Pt.7",
+      "type": "Single",
+      "year": 2019,
+      "songs": 1
+    },
+    {
+      "title": "Double Knot",
+      "type": "Single",
+      "year": 2019,
+      "songs": 1
+    },
+    {
+      "title": "Clé 2: Yellow Wood",
+      "type": "Album",
+      "year": 2019,
+      "songs": 7
+    },
+    {
+      "title": "Clé 1: MIROH",
+      "type": "Album",
+      "year": 2019,
+      "songs": 7
+    },
+    {
+      "title": "I AM YOU",
+      "type": "Album",
+      "year": 2018,
+      "songs": 7
+    },
+    {
+      "title": "I AM WHO",
+      "type": "Album",
+      "year": 2018,
+      "songs": 7
+    },
+    {
+      "title": "I AM NOT",
+      "type": "Album",
+      "year": 2018,
+      "songs": 7
+    },
+    {
+      "title": "MIXTAPE",
+      "type": "Pre Debut Album",
+      "year": 2018,
+      "songs": 7
+    },
+    {
+      "title": "HELLEVATOR",
+      "type": "Single",
+      "year": 2018,
+      "songs": 1
+    }
   ],
-
   "contentCategories": [
-    { "id": "originals", "title": "SKZ Originals", "count": "25+ items" },
-    { "id": "mnet", "title": "Mnet Shows", "count": "6 items" },
-    { "id": "tv", "title": "TV / Radio", "count": "6 items" },
-    { "id": "misc", "title": "Miscellaneous", "count": "10+ items" },
-    { "id": "stages", "title": "Stages + Covers", "count": "25+" }
+    {
+      "id": "originals",
+      "title": "SKZ Originals",
+      "count": "25+ items"
+    },
+    {
+      "id": "mnet",
+      "title": "Mnet Shows",
+      "count": "6 items"
+    },
+    {
+      "id": "tv",
+      "title": "TV / Radio",
+      "count": "6 items"
+    },
+    {
+      "id": "misc",
+      "title": "Miscellaneous",
+      "count": "10+ items"
+    },
+    {
+      "id": "stages",
+      "title": "Stages + Covers",
+      "count": "25+"
+    }
   ],
-
   "originals": [
-    "SKZ TALKER", "SKZ CODE", "RACHALOG", "2 KIDS SHOW", "ALL NIGHT SKZ", "HOWL IN HARMONY",
-    "SKZ & SKZ", "SKZ'S HONEY TIPS", "CHOISKZ", "2 KIDS ROOM", "DANCE PRACTICE", "MV MAKING FILM",
-    "2 KIDS SONG", "1 KIDS ROOM", "2 KIDS ROOM + 1", "SKZ VLOG", "SKZ ASMR", "MYSTERIOUS KITCHEN",
-    "SPOT KIDS: BLACK", "THE 9TH"
+    "SKZ TALKER",
+    "SKZ CODE",
+    "RACHALOG",
+    "2 KIDS SHOW",
+    "ALL NIGHT SKZ",
+    "HOWL IN HARMONY",
+    "SKZ & SKZ",
+    "SKZ'S HONEY TIPS",
+    "CHOISKZ",
+    "2 KIDS ROOM",
+    "DANCE PRACTICE",
+    "MV MAKING FILM",
+    "2 KIDS SONG",
+    "1 KIDS ROOM",
+    "2 KIDS ROOM + 1",
+    "SKZ VLOG",
+    "SKZ ASMR",
+    "MYSTERIOUS KITCHEN",
+    "SPOT KIDS: BLACK",
+    "THE 9TH"
   ],
-
   "lives": [
     {
       "id": "leeknow-bday-2025",
       "title": "LeeKnow birthday \"Come to the birthday party🐾\"",
-      "members": ["leeknow"],
+      "members": [
+        "leeknow"
+      ],
       "date": "2025-10-25",
       "source": "Youtube: Stray Kids",
       "duration": "01:30:38",
@@ -109,59 +442,252 @@
       ],
       "transcript": "bai bai\n\n[topic: next hair color]\nim thinking of going for a bit darker again\nkeep the blonde? since you said it, i dont want to (keep it) anymore\npurple like the maniac era?\nsilver? but i did something close to silver\npink?\nred?\nbeige?\n\n[someone asked if he has ideas for his next hair color]\ni cant do bleach anymore, i cant handle it\nmy hair falls out like a cat's fur every time i bleach it like this\n\nq: describe yourself in 5 characters\nans: soondoongdoriknow\n\ncomeback spoiler?\nwe're having a comeback on november. it's a double title (track): do it and divine\n\nwould red (hair) look good on me?\nbut seeing hyunjin back then with his red (hair), since he was sweating, it looked like blood dripping\n\nback in elementary school, on lee know's bday he did something wrong and got scolded so he left the house because he was upset so he went to the bakery and bought a slice of cake and got tteokbokki at a tteokbokki place he sat alone at a parking lot and celebrated by himself ㅠㅠ\n\n[leeknow trying to remember what happened last year on his bday]\nah! we were in Australia! right (x3)\nthat time we really ate a lot at channie hyung's house\n\nmy favorite place these days is (my) computer chair, but romantically thinking, I'd write \"in stays' heart\"\n\nhaihai\ntoday is my birthday (korean)\nmy birthday~ (english)\nit's my birthday (japanese)"
     },
-    { "id": "ot8-d1-2025", "title": "Stray Kids OT8 \"Finally D-1🩶🩷\"", "members": ["ot8"], "date": "2025-10-23", "source": "Youtube: Stray Kids", "category": "group" },
-    { "id": "bangchan-bday-2025", "title": "BangChan birthday \"1003\"", "members": ["bangchan"], "date": "2025-10-03", "source": "Youtube: Stray Kids", "category": "member" },
-    { "id": "seungmin-bday-2025", "title": "Seungmin birthday \"It was my birthday\"", "members": ["seungmin"], "date": "2025-09-22", "source": "Youtube: Stray Kids", "category": "member" },
-    { "id": "idoaseung", "title": "I-DO-A-SEUNG This Again with I.N & Seungmin", "members": ["in", "seungmin"], "date": "2025-08-01", "source": "Youtube: Stray Kids", "category": "other" },
-    { "id": "bbangkkul", "title": "Bbang-Kkul: Changbin & I.N", "members": ["changbin", "in"], "date": "2025-07-01", "source": "Youtube: Stray Kids", "category": "other" },
-    { "id": "gagwanz", "title": "Gagwanz Last Kiss The Radio", "members": ["ot8"], "date": "2025-06-01", "source": "Youtube: Stray Kids", "category": "other" }
+    {
+      "id": "ot8-d1-2025",
+      "title": "Stray Kids OT8 \"Finally D-1🩶🩷\"",
+      "members": [
+        "ot8"
+      ],
+      "date": "2025-10-23",
+      "source": "Youtube: Stray Kids",
+      "category": "group"
+    },
+    {
+      "id": "bangchan-bday-2025",
+      "title": "BangChan birthday \"1003\"",
+      "members": [
+        "bangchan"
+      ],
+      "date": "2025-10-03",
+      "source": "Youtube: Stray Kids",
+      "category": "member"
+    },
+    {
+      "id": "seungmin-bday-2025",
+      "title": "Seungmin birthday \"It was my birthday\"",
+      "members": [
+        "seungmin"
+      ],
+      "date": "2025-09-22",
+      "source": "Youtube: Stray Kids",
+      "category": "member"
+    },
+    {
+      "id": "idoaseung",
+      "title": "I-DO-A-SEUNG This Again with I.N & Seungmin",
+      "members": [
+        "in",
+        "seungmin"
+      ],
+      "date": "2025-08-01",
+      "source": "Youtube: Stray Kids",
+      "category": "other"
+    },
+    {
+      "id": "bbangkkul",
+      "title": "Bbang-Kkul: Changbin & I.N",
+      "members": [
+        "changbin",
+        "in"
+      ],
+      "date": "2025-07-01",
+      "source": "Youtube: Stray Kids",
+      "category": "other"
+    },
+    {
+      "id": "gagwanz",
+      "title": "Gagwanz Last Kiss The Radio",
+      "members": [
+        "ot8"
+      ],
+      "date": "2025-06-01",
+      "source": "Youtube: Stray Kids",
+      "category": "other"
+    }
   ],
-
   "comebacks": [
     {
-      "id": "5-star", "title": "5-STAR", "label": "2023 | 12 songs", "releaseDate": "2023-06-02", "songs": 12,
-      "voting": ["idoki", "idolchamp"],
+      "id": "5-star",
+      "title": "5-STAR",
+      "label": "2023 | 12 songs",
+      "releaseDate": "2023-06-02",
+      "songs": 12,
+      "voting": [
+        "idoki",
+        "idolchamp"
+      ],
       "milestones": [
-        { "label": "MV views to 50M", "current": 32.1, "goal": 50, "unit": "M" },
-        { "label": "Spotify Streams to 100M", "current": 63, "goal": 100, "unit": "M" },
-        { "label": "Album Sales to 3M", "current": 2.8, "goal": 3, "unit": "M" }
+        {
+          "label": "MV views to 50M",
+          "current": 32.1,
+          "goal": 50,
+          "unit": "M"
+        },
+        {
+          "label": "Spotify Streams to 100M",
+          "current": 63,
+          "goal": 100,
+          "unit": "M"
+        },
+        {
+          "label": "Album Sales to 3M",
+          "current": 2.8,
+          "goal": 3,
+          "unit": "M"
+        }
       ],
       "milestonesAsOf": null,
-      "checklist": ["Buy 5-STAR album", "Stream MV on YouTube", "Vote on Mubeat", "Stream on Stationhead"],
-      "content": ["S-Class music video", "Stray Kids x ELLE Interview"]
+      "checklist": [
+        "Buy 5-STAR album",
+        "Stream MV on YouTube",
+        "Vote on Mubeat",
+        "Stream on Stationhead"
+      ],
+      "content": [
+        "S-Class music video",
+        "Stray Kids x ELLE Interview"
+      ]
     },
-    { "id": "the-sound", "title": "The Sound", "label": "Japanese Album | 2023 | 10 songs", "songs": 10 },
-    { "id": "skz-replay", "title": "SKZ-REPLAY", "label": "SKZ Records & Players | 2022 | 25 songs", "songs": 25 },
-    { "id": "ate", "title": "ATE", "label": "2024 | 8 songs", "songs": 8 },
-    { "id": "hop", "title": "HOP", "label": "2024 | 12 songs", "songs": 12 },
-    { "id": "karma", "title": "KARMA", "label": "2025 | 11 songs", "songs": 11 },
-    { "id": "do-it", "title": "DO IT", "label": "2025 | 5 songs", "songs": 5 }
+    {
+      "id": "the-sound",
+      "title": "The Sound",
+      "label": "Japanese Album | 2023 | 10 songs",
+      "songs": 10
+    },
+    {
+      "id": "skz-replay",
+      "title": "SKZ-REPLAY",
+      "label": "SKZ Records & Players | 2022 | 25 songs",
+      "songs": 25
+    },
+    {
+      "id": "ate",
+      "title": "ATE",
+      "label": "2024 | 8 songs",
+      "songs": 8
+    },
+    {
+      "id": "hop",
+      "title": "HOP",
+      "label": "2024 | 12 songs",
+      "songs": 12
+    },
+    {
+      "id": "karma",
+      "title": "KARMA",
+      "label": "2025 | 11 songs",
+      "songs": 11
+    },
+    {
+      "id": "do-it",
+      "title": "DO IT",
+      "label": "2025 | 5 songs",
+      "songs": 5
+    }
   ],
-
   "votingApps": {
-    "idoki": { "name": "Idoki", "desc": "A platform to see idol ads, vote for idols, and see fan-created content, including images and videos, on electronic displays.", "color": "#F47FD8", "url": "https://www.google.com/search?q=Idoki+app" },
-    "idolchamp": { "name": "Idolchamp", "desc": "Voting for Show Champion", "color": "#FFFFFF", "url": "https://www.google.com/search?q=Idolchamp+app",
+    "idoki": {
+      "name": "Idoki",
+      "desc": "A platform to see idol ads, vote for idols, and see fan-created content, including images and videos, on electronic displays.",
+      "color": "#F47FD8",
+      "url": "https://www.google.com/search?q=Idoki+app"
+    },
+    "idolchamp": {
+      "name": "Idolchamp",
+      "desc": "Voting for Show Champion",
+      "color": "#FFFFFF",
+      "url": "https://www.google.com/search?q=Idolchamp+app",
       "guideCredit": "@straykidscomebackguide",
       "guideUrl": "https://x.com/search?q=%40straykidscomebackguide%20idolchamp",
       "guide": [
-        { "h": "Overview", "p": "Idolchamp is used for Show Champion pre-voting. There is no live vote, so the gap built during pre-voting decides a lot. Aim for a clear first place." },
-        { "h": "Two kinds of hearts", "p": "Pink hearts (Ruby Chamsims) come from ads, missions, the in-app store and monthly attendance. Blue hearts (Time Chamsims) come from daily check-ins, community likes, daily quizzes and levelling up, and they expire at the end of each month." },
-        { "h": "Hearts become tickets", "p": "You vote with Show Champion tickets, not hearts. 1 pink heart = 1 pink ticket. 5 blue hearts = 1 blue ticket. Exchanges can't be reversed." },
-        { "h": "Voting", "p": "There is no daily cap. Blue tickets are used first, and you can mix pink and blue in one vote." },
-        { "h": "Monthly reset tip", "p": "Blue hearts reset at 23:59 KST on the last day of the month. Save daily quizzes from the last 10 days and finish them after the reset for an instant boost." }
+        {
+          "h": "Overview",
+          "p": "Idolchamp is used for Show Champion pre-voting. There is no live vote, so the gap built during pre-voting decides a lot. Aim for a clear first place."
+        },
+        {
+          "h": "Two kinds of hearts",
+          "p": "Pink hearts (Ruby Chamsims) come from ads, missions, the in-app store and monthly attendance. Blue hearts (Time Chamsims) come from daily check-ins, community likes, daily quizzes and levelling up, and they expire at the end of each month."
+        },
+        {
+          "h": "Hearts become tickets",
+          "p": "You vote with Show Champion tickets, not hearts. 1 pink heart = 1 pink ticket. 5 blue hearts = 1 blue ticket. Exchanges can't be reversed."
+        },
+        {
+          "h": "Voting",
+          "p": "There is no daily cap. Blue tickets are used first, and you can mix pink and blue in one vote."
+        },
+        {
+          "h": "Monthly reset tip",
+          "p": "Blue hearts reset at 23:59 KST on the last day of the month. Save daily quizzes from the last 10 days and finish them after the reset for an instant boost."
+        }
       ]
     }
   },
-
   "events": [
-    { "id": "walkin-skzoo", "type": "fan", "title": "Walkin' With SKZOO", "city": "Schaumburg, IL", "date": "2025-03-29", "venue": "Dessert Cafe 365", "address": "233 W Golf Rd, Schaumburg, IL 60195", "desc": "Stop by for vendors, photocard trading and more", "lat": 42.0499, "lng": -88.0846, "host": "@breadcheekmingi" },
-    { "id": "skzoo-cupsleeve-ny", "type": "fan", "title": "SKZOO Cupsleeve Event", "city": "New York, USA", "date": "2025-11-16", "venue": "Koreatown Cafe", "desc": "Pick up exclusive cupsleeves and photocard freebies to celebrate the release of SKZOO", "lat": 40.7479, "lng": -73.9865 },
-    { "id": "skzoo-bday-seoul", "type": "fan", "title": "SKZOO Birthday Cafe", "city": "Seoul, South Korea", "date": "2025-11-21", "venue": "Gangnam Station Area", "desc": "Celebrate with fellow STAYs at this special birthday cafe event featuring SKZOOs.", "lat": 37.4979, "lng": 127.0276 },
-    { "id": "popup-paris", "type": "official", "title": "Stray Kids Popup Store", "city": "Paris, France", "date": "2025-11-26", "venue": "Le Marais District", "desc": "Official merchandise popup store featuring exclusive comeback items.", "lat": 48.8590, "lng": 2.3620 }
+    {
+      "id": "walkin-skzoo",
+      "type": "fan",
+      "title": "Walkin' With SKZOO",
+      "city": "Schaumburg, IL",
+      "date": "2025-03-29",
+      "venue": "Dessert Cafe 365",
+      "address": "233 W Golf Rd, Schaumburg, IL 60195",
+      "desc": "Stop by for vendors, photocard trading and more",
+      "lat": 42.0499,
+      "lng": -88.0846,
+      "host": "@breadcheekmingi"
+    },
+    {
+      "id": "skzoo-cupsleeve-ny",
+      "type": "fan",
+      "title": "SKZOO Cupsleeve Event",
+      "city": "New York, USA",
+      "date": "2025-11-16",
+      "venue": "Koreatown Cafe",
+      "desc": "Pick up exclusive cupsleeves and photocard freebies to celebrate the release of SKZOO",
+      "lat": 40.7479,
+      "lng": -73.9865
+    },
+    {
+      "id": "skzoo-bday-seoul",
+      "type": "fan",
+      "title": "SKZOO Birthday Cafe",
+      "city": "Seoul, South Korea",
+      "date": "2025-11-21",
+      "venue": "Gangnam Station Area",
+      "desc": "Celebrate with fellow STAYs at this special birthday cafe event featuring SKZOOs.",
+      "lat": 37.4979,
+      "lng": 127.0276
+    },
+    {
+      "id": "popup-paris",
+      "type": "official",
+      "title": "Stray Kids Popup Store",
+      "city": "Paris, France",
+      "date": "2025-11-26",
+      "venue": "Le Marais District",
+      "desc": "Official merchandise popup store featuring exclusive comeback items.",
+      "lat": 48.859,
+      "lng": 2.362
+    }
   ],
-
   "seedPosts": [
-    { "id": "p1", "name": "sara", "handle": "minjeong4ever", "text": "did anyone else tear up when they heard leeknow's voice in the album? he sounds incredible!!", "time": "2025-11-12T10:00:00Z", "likes": 12 },
-    { "id": "p2", "kind": "rsvp", "name": "kina", "text": "kina and 4 others RSVP'd to the", "event": "skzoo-cupsleeve-ny", "time": "2025-11-12T10:00:00Z" }
-  ]
+    {
+      "id": "p1",
+      "name": "sara",
+      "handle": "minjeong4ever",
+      "text": "did anyone else tear up when they heard leeknow's voice in the album? he sounds incredible!!",
+      "time": "2025-11-12T10:00:00Z",
+      "likes": 12
+    },
+    {
+      "id": "p2",
+      "kind": "rsvp",
+      "name": "kina",
+      "text": "kina and 4 others RSVP'd to the",
+      "event": "skzoo-cupsleeve-ny",
+      "time": "2025-11-12T10:00:00Z"
+    }
+  ],
+  "groupInstagram": "realstraykids"
 }

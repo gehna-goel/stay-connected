@@ -537,6 +537,7 @@ route('/lives', 'lives', () => {
       <button class="icon-btn" id="sort" aria-label="Sort by date" style="flex:none">${I.sort}</button>
     </div>
     <label class="search">${I.search}<input id="q" placeholder="Search by Title" value="${esc(livesState.q)}"></label>
+    <p class="small muted" style="display:flex;gap:6px;align-items:flex-start;margin:-6px 0 14px">${I.info}<span>Showing YouTube lives only. Lives on Instagram and Fans aren’t included yet.</span></p>
     <div id="list">${filtered.length ? filtered.map(liveCard).join('') : '<div class="empty"><b>No lives found</b>Try another filter.</div>'}</div>
   </div>`);
   $$('[data-m]').forEach(b => b.onclick = () => {

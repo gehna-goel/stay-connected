@@ -101,6 +101,7 @@ const I = {
   chat: sv('<path d="M4 4h16v12H9l-5 4z"/>'),
   user: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),
   gear: sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+  disc: sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9"/>'),
   bell: sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
   pen: sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
   heart: sv('<path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/>'),
@@ -319,7 +320,7 @@ route('/home', 'home', () => {
   const shown = list.filter(u => homeState.kind === 'all' || u.kind === homeState.kind);
   const hello = P().displayName ? `Hi ${esc(P().displayName)}! ` : '';
   view(`<div class="screen">
-    <div class="topbar"><h1>Catch Up</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><a class="icon-btn" href="#/profile?tab=saved" aria-label="Saved">${I.bookmark}</a></div></div>
+    <div class="topbar"><h1>Catch Up</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><a class="icon-btn" href="#/discography" aria-label="Discography">${I.disc}</a><a class="icon-btn" href="#/profile?tab=saved" aria-label="Saved">${I.bookmark}</a></div></div>
     <p style="margin-bottom:14px">${hello}Catch up on all the Stray Kids content you might have missed</p>
     <div class="chips">${ranges.map(([v, l]) => `<button class="chip ${homeState.range === v ? 'active' : ''}" data-r="${v}">${l}</button>`).join('')}</div>
     <div class="counts">${kinds.map(([v, l]) => `<button class="count ${homeState.kind === v ? 'active' : ''}" data-k="${v}"><b>${count(v)}</b><span>${l}</span></button>`).join('')}</div>
@@ -449,7 +450,7 @@ route('/schedule', null, () => {
   calState.f = calState.f || 'all';
   const years = range(now.getFullYear() - 2, now.getFullYear() + 1);
   view(`<div class="screen">
-    <div class="backbar">${back('#/home')}<h1>Schedule</h1><span></span></div>
+    <div class="backbar">${back('#/home')}<h1>Schedule</h1><a class="icon-btn" href="#/discography" aria-label="Discography">${I.disc}</a></div>
     <p style="font-size:16px">Keep up with Stray Kids schedule easily using this calendar! Times show in <b>${esc(tzShort())}</b>.</p>
     <button class="chip" style="background:none;font-size:22px;padding:12px 0" id="yr">${calState.y} ▾</button>
     <div class="chips" id="sf">${SCH_FILTERS.map(([k, l]) => `<button class="chip sq ${calState.f === k ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
@@ -634,7 +635,7 @@ route('/comeback', 'comeback', () => {
   if (cbState.asc) list.reverse();
   const jd = justDropped();
   view(`<div class="screen">
-    <div class="topbar"><h1>Comeback Hub</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><button class="icon-btn" id="sug" aria-label="Suggest an update">${I.bulb}</button></div></div>
+    <div class="topbar"><h1>Comeback Hub</h1><div class="icons">${bellBtn()}<a class="icon-btn" href="#/schedule" aria-label="Schedule">${I.cal}</a><a class="icon-btn" href="#/discography" aria-label="Discography">${I.disc}</a><button class="icon-btn" id="sug" aria-label="Suggest an update">${I.bulb}</button></div></div>
     ${countdownCard()}
     ${jd.length ? `<h3 style="margin:4px 0 10px">Just dropped</h3>${jd.map(v => `<a class="list-card mini" style="text-decoration:none" href="#" data-play="${v.id}" data-title="${esc(v.title.replace(/\s*#\S+/g, ''))}"><div class="thumbbox" style="background:${tileColor(v.title)}">NEW M/V</div><div><h3>${esc(v.title.replace(/\s*#\S+/g, ''))}</h3><p class="small muted">${timeAgo(v.published)} · YouTube</p></div></a>`).join('')}` : ''}
     <div class="subhead"><a href="#" class="link-u" data-info="comeback">${I.info} What is a comeback?</a><a class="skzlog-link" href="#/skzlog">SKZLOG</a></div>
@@ -918,6 +919,32 @@ route('/settings', null, () => {
 });
 
 // ---------- SKZ Log ----------
+let discState = { f: 'all', q: '', asc: false };
+route('/discography', null, () => {
+  const D0 = D.content.discography;
+  const types = [['all', 'All'], ['album', 'Albums'], ['ep', 'EPs'], ['single', 'Singles'], ['mixtape', 'Mixtapes']];
+  view(`<div class="screen"><div class="backbar">${back('#/home')}<h1>Discography</h1><span></span></div>
+    <p class="small muted" style="margin-bottom:12px">${D0.length} releases since 2018. Tap a release to see its tracks or stream it.</p>
+    <div class="chips" style="align-items:center">${types.map(([k, l]) => `<button class="chip sq ${discState.f === k ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}<button class="icon-btn" id="dsort" aria-label="Reverse order" style="flex:none">${I.sort}</button></div>
+    <label class="search">${I.search}<input id="q" placeholder="Search releases" value="${esc(discState.q)}"></label>
+    <div class="list-card" id="dl"></div>
+    <a class="text-link" href="#/schedule">See the Schedule</a></div>`);
+  const open = new Set();
+  const draw = () => {
+    let list = D0.filter(d => discState.f === 'all' || (discState.f === 'mixtape' ? /mixtape/i.test(d.title) : d.type.toLowerCase().includes(discState.f) && !(discState.f === 'album' && /mixtape/i.test(d.title))))
+      .filter(d => d.title.toLowerCase().includes(discState.q.toLowerCase()));
+    if (discState.asc) list = [...list].reverse();
+    let lastYear = null;
+    $('#dl').innerHTML = list.length ? list.map(d => { const yr = d.year !== lastYear ? `<p class="tiny muted" style="margin:${lastYear ? 14 : 0}px 0 4px;letter-spacing:.6px">${d.year}</p>` : ''; lastYear = d.year;
+      const id = slug(d.title);
+      return `${yr}<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${esc(d.title)}</div><div style="flex:1"><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.year}, ${d.songs} song${d.songs > 1 ? 's' : ''}</small>${open.has(d.title) ? `${d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<div class="btn-row auto" style="margin-top:8px"><a class="btn outline xs" target="_blank" rel="noopener" href="https://open.spotify.com/search/${enc('Stray Kids ' + d.title)}">Spotify</a><a class="btn outline xs" target="_blank" rel="noopener" href="${ytSearch('Stray Kids ' + d.title)}">YouTube</a><a class="btn outline xs" href="#/comeback/${id}">Comeback page</a></div>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>No releases found</b></div>';
+    $$('#dl [data-d]').forEach(el => el.onclick = e => { if (e.target.closest('a')) return; const t = el.dataset.d; open.has(t) ? open.delete(t) : open.add(t); draw(); });
+  };
+  $$('[data-f]').forEach(b => b.onclick = () => { discState.f = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('active', x === b)); draw(); });
+  $('#dsort').onclick = () => { discState.asc = !discState.asc; draw(); };
+  $('#q').oninput = e => { discState.q = e.target.value; draw(); };
+  draw();
+});
 route('/skzlog', null, () => {
   const c = D.content, a = c.about;
   view(`<div class="screen"><div class="backbar">${back('#/lives')}<h1>SKZLOG</h1><span></span></div>

@@ -36,7 +36,7 @@ const P = () => S.profile;
 let D = { content: null, schedule: [], updates: [], feed: [], feedUpdated: null };
 
 async function getJSON(path, fallback) {
-  try { const r = await fetch(path + '?v=' + Math.floor(Date.now() / 300000)); if (!r.ok) throw 0; return await r.json(); }
+  try { const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; return await r.json(); }
   catch { return fallback; }
 }
 
@@ -937,7 +937,7 @@ route('/discography', null, () => {
     let lastYear = null;
     $('#dl').innerHTML = list.length ? list.map(d => { const yr = d.year !== lastYear ? `<p class="tiny muted" style="margin:${lastYear ? 14 : 0}px 0 4px;letter-spacing:.6px">${d.year}</p>` : ''; lastYear = d.year;
       const id = slug(d.title);
-      return `${yr}<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${esc(d.title)}</div><div style="flex:1"><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.date ? niceDate(d.date) : d.year}${d.songs ? `, ${d.songs} song${d.songs > 1 ? 's' : ''}` : ''}</small>${open.has(d.title) ? `${d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<div class="btn-row auto" style="margin-top:8px"><a class="btn outline xs" target="_blank" rel="noopener" href="https://open.spotify.com/search/${enc('Stray Kids ' + d.title)}">Spotify</a><a class="btn outline xs" target="_blank" rel="noopener" href="${ytSearch('Stray Kids ' + d.title)}">YouTube</a><a class="btn outline xs" href="#/comeback/${id}">Comeback page</a></div>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>No releases found</b></div>';
+      return `${yr}<div class="disc" data-d="${esc(d.title)}"><div class="thumb" style="background:${tileColor(d.title)}">${d.image ? `<img src="${esc(d.image)}" alt="" style="width:100%;height:100%;object-fit:cover">` : esc(d.title)}</div><div style="flex:1"><b>${esc(d.title)}</b><small>${esc(d.type)}, ${d.date ? niceDate(d.date) : d.year}${d.songs ? `, ${d.songs} song${d.songs > 1 ? 's' : ''}` : ''}</small>${open.has(d.title) ? `${d.tracks ? `<ol>${d.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<div class="btn-row auto" style="margin-top:8px"><a class="btn outline xs" target="_blank" rel="noopener" href="https://open.spotify.com/search/${enc('Stray Kids ' + d.title)}">Spotify</a><a class="btn outline xs" target="_blank" rel="noopener" href="${ytSearch('Stray Kids ' + d.title)}">YouTube</a><a class="btn outline xs" href="#/comeback/${id}">Comeback page</a></div>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>No releases found</b></div>';
     $$('#dl [data-d]').forEach(el => el.onclick = e => { if (e.target.closest('a')) return; const t = el.dataset.d; open.has(t) ? open.delete(t) : open.add(t); draw(); });
   };
   $$('[data-f]').forEach(b => b.onclick = () => { discState.f = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('active', x === b)); draw(); });

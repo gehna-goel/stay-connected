@@ -277,7 +277,8 @@ route('/onboarding/:n', null, n => {
 // ---------- Catch Up (Home) ----------
 function allUpdates() {
   const manual = D.updates.map((u, i) => ({ ...u, id: 'u' + i + '-' + hashStr(u.title) }));
-  const auto = D.feed.map(v => ({ kind: /live/i.test(v.title) ? 'live' : 'video', title: v.title, source: 'YOUTUBE: ' + (v.channel || 'Stray Kids'), date: v.published.slice(0, 10), link: v.link, id: 'yt-' + v.id }));
+  const clean = t => t.replace(/\s*#\S+/g, '').trim() || t;
+  const auto = D.feed.map(v => ({ kind: /live/i.test(v.title) ? 'live' : 'video', title: clean(v.title), source: 'YOUTUBE: ' + (v.channel || 'Stray Kids'), date: v.published.slice(0, 10), link: v.link, id: 'yt-' + v.id }));
   return [...auto, ...manual].sort((a, b) => b.date.localeCompare(a.date));
 }
 let homeState = { range: 'today', kind: 'all' };
@@ -604,7 +605,7 @@ function mapIt(el, events, { zoom = 13 } = {}) {
   if (!window.L || !el) return;
   try {
     const m = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([events[0].lat, events[0].lng], zoom);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap © CARTO', maxZoom: 18 }).addTo(m);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19 }).addTo(m);
     const icon = L.divIcon({ className: '', html: `<div style="width:26px;height:26px;color:#c00000">${I.pin.replace('fill="none"', 'fill="#fff"')}</div>`, iconSize: [26, 26], iconAnchor: [13, 24] });
     const pts = events.map(e => { L.marker([e.lat, e.lng], { icon }).addTo(m).bindPopup(`<b>${esc(e.title)}</b><br>${esc(e.city)}`); return [e.lat, e.lng]; });
     if (pts.length > 1) m.fitBounds(pts, { padding: [30, 30] });
